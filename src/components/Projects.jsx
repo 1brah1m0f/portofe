@@ -1,183 +1,115 @@
 import { links, projects } from '../data'
-import { ArrowUpRight, Calendar, Check, Github, Globe, Leaf, Play, Rocket, Satellite, Shield, Users } from './Icons'
-import Section, { Tag, formatDate, period } from './Section'
-
-const icons = { globe: Globe, satellite: Satellite, shield: Shield, leaf: Leaf, calendar: Calendar, rocket: Rocket }
+import { ArrowUpRight, Github, Play, Users } from './Icons'
+import Section, { Tags, formatDate, period } from './Section'
 
 // Projects with only a year have no `end` key at all.
 const when = (project, t) => (project.end === undefined ? formatDate(project.start, t) : period(project.start, project.end, t))
 
-const host = (url) => new URL(url).hostname.replace(/^www\./, '')
-
-function ProjectLinks({ project, p }) {
-  const secondary =
-    'inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 text-[15px] font-semibold transition-all hover:-translate-y-0.5 hover:border-muted sm:text-sm'
+function Links({ project, p }) {
+  const items = [
+    project.live && { href: project.live, label: p.live, Icon: ArrowUpRight },
+    project.video && { href: project.video, label: p.video, Icon: Play },
+    project.code && { href: project.code, label: p.code, Icon: Github },
+  ].filter(Boolean)
   return (
-    <div className="flex flex-wrap gap-2">
-      {project.live && (
-        <a
-          href={project.live}
-          target="_blank"
-          rel="noreferrer"
-          className="group/btn inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-[15px] sm:text-sm font-semibold text-accent-fg transition-transform hover:-translate-y-0.5"
-        >
-          {p.live}
-          <ArrowUpRight className="size-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-        </a>
-      )}
-      {project.video && (
-        <a href={project.video} target="_blank" rel="noreferrer" className={secondary}>
-          <Play className="size-3.5" />
-          {p.video}
-        </a>
-      )}
-      {project.code && (
-        <a href={project.code} target="_blank" rel="noreferrer" className={secondary}>
-          <Github className="size-4" />
-          {p.code}
-        </a>
-      )}
-    </div>
-  )
-}
-
-function Highlights({ items, className = '', big = false }) {
-  return (
-    <ul className={`space-y-2 ${big ? 'text-[15px]' : 'text-[15px] sm:text-sm'} ${className}`}>
-      {items.map((h) => (
-        <li key={h} className="flex gap-2.5">
-          <Check className="mt-0.5 size-4 shrink-0 text-accent" />
-          <span>{h}</span>
+    <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+      {items.map(({ href, label, Icon }) => (
+        <li key={label}>
+          <a href={href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-fg/90 transition-colors hover:text-accent">
+            <Icon className="size-3.5" />
+            {label}
+          </a>
         </li>
       ))}
     </ul>
   )
 }
 
-// Visual header: real screenshot in a browser frame if provided, otherwise an animated icon panel.
-function Cover({ project, title, className = '' }) {
-  const Icon = icons[project.icon] ?? Globe
-
-  if (project.image) {
-    const Frame = project.live ? 'a' : 'div'
-    const frameProps = project.live ? { href: project.live, target: '_blank', rel: 'noreferrer', 'aria-label': title } : {}
-    return (
-      <Frame
-        {...frameProps}
-        className={`flex flex-col overflow-hidden rounded-2xl border border-line bg-surface-2 shadow-2xl shadow-black/10 ${className}`}
-      >
-        <div className="flex h-8 shrink-0 items-center gap-3 border-b border-line px-3">
-          <span className="flex gap-1.5" aria-hidden="true">
-            <span className="size-2.5 rounded-full bg-[#ff5f57]" />
-            <span className="size-2.5 rounded-full bg-[#febc2e]" />
-            <span className="size-2.5 rounded-full bg-[#28c840]" />
-          </span>
-          {project.live && (
-            <span className="mx-auto max-w-[70%] truncate rounded-md bg-bg/60 px-3 py-0.5 font-mono text-xs sm:text-[11px] text-muted">
-              {host(project.live)}
-            </span>
-          )}
-        </div>
-        <div className="relative min-h-0 flex-1 overflow-hidden">
-          <img
-            src={project.image}
-            alt={title}
-            loading="lazy"
-            width="1280"
-            height="800"
-            className="size-full object-cover object-top transition-transform duration-[1.2s] ease-out group-hover:scale-[1.05]"
-          />
-        </div>
-      </Frame>
-    )
-  }
-
-  return (
-    <div className={`relative overflow-hidden rounded-2xl border border-line bg-surface-2 ${className}`}>
-      <div className="bg-grid absolute inset-0 opacity-80" style={{ maskImage: 'none', backgroundSize: '28px 28px' }} />
-      <div className="absolute -right-12 -bottom-16 size-56 rounded-full bg-accent/25 blur-3xl transition-transform duration-700 group-hover:scale-125" />
-      <div className="absolute -top-16 -left-12 size-40 rounded-full bg-accent/10 blur-2xl" />
-      <div className="absolute inset-0 grid place-items-center">
-        <div className="grid size-20 place-items-center rounded-3xl border border-line bg-surface text-accent shadow-2xl shadow-black/20 transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:-rotate-6">
-          <Icon className="size-9" />
-        </div>
-      </div>
-      {project.live && (
-        <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-line bg-bg/70 px-2.5 py-1 font-mono text-xs sm:text-[11px] text-muted backdrop-blur">
-          <span className="size-1.5 rounded-full bg-accent" />
-          {host(project.live)}
-        </span>
-      )}
-    </div>
-  )
-}
-
 function Meta({ project, t, p }) {
   return (
-    <div className="flex flex-wrap items-center gap-2 font-mono text-[13px] sm:text-xs">
-      <span className="rounded-full border border-line px-2.5 py-1 text-muted">{when(project, t)}</span>
-      {project.end === null && <span className="rounded-full bg-accent/15 px-2.5 py-1 text-accent">{p.active}</span>}
+    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] tracking-wide text-subtle uppercase">
+      <span>{when(project, t)}</span>
+      {project.end === null && (
+        <span className="inline-flex items-center gap-1.5 text-emerald-500">
+          <span className="size-1.5 rounded-full bg-emerald-500" />
+          {p.active}
+        </span>
+      )}
       {project.team && (
-        <span className="inline-flex items-center gap-1 rounded-full border border-line px-2.5 py-1 text-muted">
-          <Users className="size-3.5" />
+        <span className="inline-flex items-center gap-1">
+          <Users className="size-3" />
           {p.team}
         </span>
       )}
-    </div>
+    </p>
   )
 }
 
-function FeaturedCard({ project, t, p, flip }) {
+function Shot({ project, title, className = '' }) {
+  const Frame = project.live ? 'a' : 'div'
+  const frameProps = project.live ? { href: project.live, target: '_blank', rel: 'noreferrer', 'aria-label': title } : {}
+  return (
+    <Frame {...frameProps} className={`block overflow-hidden rounded-xl border border-line bg-surface-2 ${className}`}>
+      <img
+        src={project.image}
+        alt={title}
+        loading="lazy"
+        width="1280"
+        height="800"
+        className="size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+      />
+    </Frame>
+  )
+}
+
+function Featured({ project, t, p }) {
   const item = p.items[project.id]
   return (
-    <article className="reveal spotlight group overflow-hidden rounded-3xl border border-line bg-surface p-5 sm:p-8">
-      <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-        <Cover project={project} title={item.title} className={`aspect-[16/10] ${flip ? 'lg:order-2' : ''}`} />
-        <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-accent px-2.5 py-1 font-mono text-[13px] sm:text-xs font-medium text-accent-fg">{p.featured}</span>
-            <Meta project={project} t={t} p={p} />
-          </div>
-          <h3 className="mt-5 font-display text-[1.75rem] leading-tight font-bold tracking-tight sm:text-4xl">{item.title}</h3>
-          <p className="mt-4 leading-relaxed text-muted">{item.desc}</p>
-          <Highlights items={item.highlights} className="mt-6" big />
-          <div className="mt-6 flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <Tag key={tag}>{tag}</Tag>
-            ))}
-          </div>
-          <div className="mt-8">
-            <ProjectLinks project={project} p={p} />
-          </div>
+    <article className="reveal group overflow-hidden rounded-2xl border border-line bg-surface/70 transition-colors hover:border-subtle/50">
+      <div className="p-2">
+        <Shot project={project} title={item.title} className="aspect-[16/9]" />
+      </div>
+      <div className="px-5 pt-4 pb-6 sm:px-7 sm:pb-7">
+        <Meta project={project} t={t} p={p} />
+        <h3 className="mt-3 flex items-center gap-3 font-serif text-[2rem] leading-none">
+          {item.title}
+          <span className="rounded-full border border-accent/40 px-2 py-0.5 font-sans text-[11px] tracking-normal text-accent">{p.featured}</span>
+        </h3>
+        <p className="mt-4 text-[15px] leading-relaxed text-muted">{item.desc}</p>
+        <ul className="mt-5 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+          {item.highlights.map((h) => (
+            <li key={h} className="flex gap-2.5">
+              <span className="mt-[0.55em] size-1 shrink-0 rounded-full bg-accent" />
+              {h}
+            </li>
+          ))}
+        </ul>
+        <Tags items={project.tags} className="mt-6" />
+        <div className="mt-6 border-t border-line pt-5">
+          <Links project={project} p={p} />
         </div>
       </div>
     </article>
   )
 }
 
-function Card({ project, t, p, index }) {
+function Compact({ project, t, p }) {
   const item = p.items[project.id]
   return (
-    <article
-      className="reveal spotlight group flex flex-col overflow-hidden rounded-3xl border border-line bg-surface p-5 sm:p-6"
-      style={{ '--d': index % 2 }}
-    >
-      <Cover project={project} title={item.title} className="aspect-[16/9]" />
-      <div className="mt-6">
-        <Meta project={project} t={t} p={p} />
-      </div>
-      <h3 className="mt-4 font-display text-2xl font-bold tracking-tight">{item.title}</h3>
-      <p className="mt-3 leading-relaxed text-muted">{item.desc}</p>
-      <Highlights items={item.highlights} className="mt-5" />
-      <div className="mt-6 flex flex-wrap gap-2">
-        {project.tags.map((tag) => (
-          <Tag key={tag}>{tag}</Tag>
-        ))}
-      </div>
-      <div className="mt-auto pt-8">
-        <ProjectLinks project={project} p={p} />
-      </div>
-    </article>
+    <li className="reveal">
+      <article className="group grid gap-4 transition-opacity duration-300 sm:grid-cols-8 sm:gap-6 lg:group-hover/list:opacity-50 lg:hover:opacity-100!">
+        <Shot project={project} title={item.title} className="aspect-[16/10] sm:order-1 sm:col-span-3 sm:mt-1" />
+        <div className="sm:order-2 sm:col-span-5">
+          <Meta project={project} t={t} p={p} />
+          <h3 className="mt-2 text-lg leading-snug font-medium transition-colors group-hover:text-accent">{item.title}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted">{item.desc}</p>
+          <Tags items={project.tags} className="mt-4" />
+          <div className="mt-4">
+            <Links project={project} p={p} />
+          </div>
+        </div>
+      </article>
+    </li>
   )
 }
 
@@ -189,29 +121,27 @@ export default function Projects({ t }) {
   return (
     <Section id="projects" index="03" label={p.label} title={p.title}>
       <div className="space-y-6">
-        {featured.map((project, i) => (
-          <FeaturedCard key={project.id} project={project} t={t} p={p} flip={i % 2 === 1} />
+        {featured.map((project) => (
+          <Featured key={project.id} project={project} t={t} p={p} />
         ))}
       </div>
 
-      <div className="mt-6 grid gap-6 md:grid-cols-2">
-        {rest.map((project, i) => (
-          <Card key={project.id} project={project} t={t} p={p} index={i} />
+      <ul className="group/list mt-14 space-y-12">
+        {rest.map((project) => (
+          <Compact key={project.id} project={project} t={t} p={p} />
         ))}
-      </div>
+      </ul>
 
-      <div className="reveal mt-12 flex justify-center">
-        <a
-          href={`${links.github}?tab=repositories`}
-          target="_blank"
-          rel="noreferrer"
-          className="group inline-flex items-center gap-2 rounded-full border border-line bg-surface px-5 py-3 text-[15px] sm:text-sm font-semibold transition-all hover:-translate-y-0.5 hover:border-accent"
-        >
-          <Github className="size-4" />
-          {p.more}
-          <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </a>
-      </div>
+      <a
+        href={`${links.github}?tab=repositories`}
+        target="_blank"
+        rel="noreferrer"
+        className="reveal group mt-12 inline-flex items-center gap-2 border-b border-line pb-1 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
+      >
+        <Github className="size-4" />
+        {p.more}
+        <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      </a>
     </Section>
   )
 }

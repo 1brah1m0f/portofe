@@ -6,21 +6,15 @@ export const links = {
   linkedin: 'https://www.linkedin.com/in/shixiibrahimov/',
   github: 'https://github.com/1brah1m0f',
   instagram: 'https://www.instagram.com/sixi.ibrahimli/',
-  cv: '/Shikhi_Ibrahimov_CV_Final_Oct2026.pdf?v=003f7d907031',
+  cv: '/Shikhi_Ibrahimov_CV_Software_Engineer.pdf?v=b2bace421922',
   recommendation: '/Shikhi_Ibrahimov_Recommendation_Orbit_Catapult.pdf',
 }
 
 export const stats = [
-  { id: 'awards', value: '7' },
+  { id: 'awards', value: '9' },
   { id: 'products', value: '6+' },
   { id: 'repos', value: '35+' },
   { id: 'summit', value: '1' },
-]
-
-// Scrolling strip under the hero
-export const marquee = [
-  'Python', 'TypeScript', 'React', 'Next.js', 'Node.js', 'NestJS', 'FastAPI', 'PostgreSQL',
-  'Supabase', 'Prisma', 'Tailwind CSS', 'AWS', 'Gemini AI', 'LLMs', 'Vector DB', 'Playwright', 'Figma',
 ]
 
 export const experience = [
@@ -124,7 +118,10 @@ export const projects = [
 // place: numeric podium position or 'secondPrize' for the RC Code award
 // Optional news/posts shown under an award:
 //   news: [{ source: 'LinkedIn', url: 'https://...' }, { source: 'Instagram', url: '...' }]
+// isNew: highlights the most recent wins with a "New" badge
 export const awards = [
+  { id: 'healthtech', place: 2, date: '2026-11', isNew: true },
+  { id: 'humancities', place: 3, date: '2026-11', isNew: true },
   { id: 'replit', place: 3, date: '2026-10' },
   {
     id: 'gamejam',
@@ -293,8 +290,12 @@ export const education = [
 ]
 
 export const skills = [
-  { id: 'frontend', items: ['Python', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'HTML / CSS', 'C++'] },
-  { id: 'backend', items: ['Node.js', 'NestJS', 'FastAPI', 'PostgreSQL', 'Supabase', 'Prisma', 'Vector DB'] },
-  { id: 'ai', items: ['LLM apps', 'Gemini API', 'Embeddings', 'Semantic search', 'Playwright', 'E2E & API testing'] },
-  { id: 'cloud', items: ['AWS', 'Vercel', 'Render', 'Git / GitHub', 'Figma'] },
+  { id: 'languages', items: ['Python', 'TypeScript', 'JavaScript', 'SQL', 'Kotlin', 'Dart'] },
+  { id: 'frontend', items: ['React', 'Next.js (App Router)', 'Vite', 'Tailwind CSS'] },
+  { id: 'backend', items: ['NestJS', 'FastAPI', 'Node.js', 'REST APIs', 'Prisma'] },
+  { id: 'data', items: ['PostgreSQL', 'Supabase', 'ChromaDB', 'Vector databases', 'BeautifulSoup'] },
+  { id: 'ai', items: ['OpenAI', 'Gemini', 'Embeddings', 'Semantic search', 'LLM integration'] },
+  { id: 'mobile', items: ['Kotlin + Jetpack Compose', 'Flutter'] },
+  { id: 'testing', items: ['Playwright', 'pytest', 'E2E UI & API testing'] },
+  { id: 'cloud', items: ['AWS', 'Vercel', 'Render', 'Git / GitHub', 'PR-based CI/CD'] },
 ]

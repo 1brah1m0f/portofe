@@ -1,48 +1,42 @@
 import { links } from '../data'
-import { ArrowUpRight, FileText } from './Icons'
-import Section from './Section'
+import { ArrowUpRight } from './Icons'
 
 export default function Recommendation({ t }) {
   const r = t.recommendation
 
   return (
-    <Section id="recommendation" index="05" label={r.label} title={r.title}>
-      <figure className="reveal spotlight overflow-hidden rounded-3xl border border-line bg-surface p-7 sm:p-12">
-        <div className="pointer-events-none absolute -top-24 -right-24 -z-10 size-80 rounded-full bg-accent/10 blur-3xl" />
-        <span aria-hidden="true" className="block font-display text-7xl leading-none font-extrabold text-accent sm:text-9xl">
+    <section id="recommendation" aria-label={r.label} className="py-10 sm:py-14">
+      <figure className="reveal relative">
+        <span aria-hidden="true" className="absolute -top-10 -left-2 font-serif text-[9rem] leading-none text-accent/25 select-none">
           “
         </span>
-        <blockquote className="-mt-4 sm:-mt-10">
-          <p className="max-w-4xl font-display text-xl leading-snug font-semibold tracking-tight sm:text-3xl sm:text-balance">
-            {r.quote}
-          </p>
-          <p className="mt-6 max-w-3xl text-base leading-relaxed text-muted sm:text-lg">{r.quote2}</p>
-          {r.translation && <p className="mt-6 max-w-3xl border-l-2 border-accent/50 pl-4 text-base leading-relaxed text-muted italic">{r.translation}</p>}
+        <p className="relative font-mono text-xs tracking-[0.18em] text-subtle uppercase">{r.title}</p>
+        <blockquote className="relative mt-6">
+          <p className="font-serif text-[1.75rem] leading-[1.25] text-balance italic sm:text-[2.1rem]">{r.quote}</p>
+          <p className="mt-6 leading-relaxed text-muted">{r.quote2}</p>
+          {r.translation && <p className="mt-5 border-l-2 border-accent/50 pl-4 text-[15px] leading-relaxed text-muted">{r.translation}</p>}
         </blockquote>
-
-        <figcaption className="mt-10 flex flex-col gap-6 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-4">
-            <span className="grid size-12 shrink-0 place-items-center rounded-full bg-accent font-display text-lg font-bold text-accent-fg">
-              RI
-            </span>
+        <figcaption className="mt-8 flex flex-wrap items-center justify-between gap-5">
+          <div className="flex items-center gap-3">
+            <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line bg-surface font-serif text-lg">RI</span>
             <div>
-              <p className="font-semibold">{r.name}</p>
-              <p className="text-[15px] sm:text-sm text-muted">{r.role}</p>
-              <p className="mt-0.5 text-[15px] sm:text-sm text-muted">{r.context}</p>
+              <p className="text-sm font-medium">{r.name}</p>
+              <p className="text-xs text-subtle">
+                {r.role} · {r.context}
+              </p>
             </div>
           </div>
           <a
             href={links.recommendation}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 self-start rounded-full border border-line bg-surface-2 px-5 py-3 text-[15px] sm:text-sm font-semibold transition-all hover:-translate-y-0.5 hover:border-accent sm:self-auto"
+            className="group inline-flex items-center gap-1.5 border-b border-line pb-0.5 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
           >
-            <FileText className="size-4 text-accent" />
             {r.read}
-            <ArrowUpRight className="size-4" />
+            <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </figcaption>
       </figure>
-    </Section>
+    </section>
   )
 }
