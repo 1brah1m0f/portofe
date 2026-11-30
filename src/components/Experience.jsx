@@ -1,6 +1,6 @@
 import { experience } from '../data'
 import { ArrowUpRight } from './Icons'
-import Section, { Row, RowList, Tags, period } from './Section'
+import Section, { Period, Row, RowList, Tags } from './Section'
 
 export default function Experience({ t }) {
   const e = t.experience
@@ -12,8 +12,8 @@ export default function Experience({ t }) {
           const item = e.items[job.id]
           const Org = job.url ? 'a' : 'span'
           return (
-            <Row key={job.id} aside={period(job.start, job.end, t)}>
-              <h3 className="leading-snug font-medium">
+            <Row key={job.id} aside={<Period start={job.start} end={job.end} t={t} />}>
+              <h3 className="font-display text-[17px] leading-snug font-semibold tracking-[-0.01em]">
                 {item.role}
                 <span className="text-subtle"> · </span>
                 <Org
@@ -25,7 +25,7 @@ export default function Experience({ t }) {
                 </Org>
               </h3>
               {!job.end && (
-                <span className="mt-2 inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-500">
+                <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-emerald-500">
                   <span className="size-1.5 rounded-full bg-emerald-500" />
                   {t.present}
                 </span>

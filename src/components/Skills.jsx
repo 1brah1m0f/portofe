@@ -4,7 +4,7 @@ import Section from './Section'
 function Line({ title, children, index }) {
   return (
     <div className="reveal grid gap-3 border-t border-line py-5 sm:grid-cols-8 sm:gap-6" style={{ '--d': index % 4 }}>
-      <h3 className="font-mono text-xs tracking-[0.14em] text-subtle uppercase sm:col-span-2 sm:pt-1">{title}</h3>
+      <h3 className="text-xs font-semibold tracking-[0.14em] text-subtle uppercase sm:col-span-2 sm:pt-1.5">{title}</h3>
       <div className="sm:col-span-6">{children}</div>
     </div>
   )

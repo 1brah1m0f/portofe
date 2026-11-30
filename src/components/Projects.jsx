@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { links, projects } from '../data'
 import { ArrowUpRight, Github, Play, Users } from './Icons'
 import Section, { Tags, formatDate, period } from './Section'
@@ -25,9 +26,30 @@ function Links({ project, p }) {
   )
 }
 
+// Long descriptions are clamped on phones with a "Read more" toggle; always shown in full on larger screens.
+function Description({ text, p, className = '' }) {
+  const [open, setOpen] = useState(false)
+  const long = text.length > 220
+  return (
+    <div className={className}>
+      <p className={`leading-relaxed text-muted ${long && !open ? 'line-clamp-4 sm:line-clamp-none' : ''}`}>{text}</p>
+      {long && (
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+          className="mt-1.5 text-sm font-semibold text-accent sm:hidden"
+        >
+          {open ? p.readLess : p.readMore}
+        </button>
+      )}
+    </div>
+  )
+}
+
 function Meta({ project, t, p }) {
   return (
-    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] tracking-wide text-subtle uppercase">
+    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-medium text-subtle tabular-nums">
       <span>{when(project, t)}</span>
       {project.end === null && (
         <span className="inline-flex items-center gap-1.5 text-emerald-500">
@@ -71,11 +93,11 @@ function Featured({ project, t, p }) {
       </div>
       <div className="px-5 pt-4 pb-6 sm:px-7 sm:pb-7">
         <Meta project={project} t={t} p={p} />
-        <h3 className="mt-3 flex items-center gap-3 font-serif text-[2rem] leading-none">
+        <h3 className="mt-3 flex items-center gap-3 font-display text-[1.75rem] leading-none font-bold tracking-[-0.035em]">
           {item.title}
-          <span className="rounded-full border border-accent/40 px-2 py-0.5 font-sans text-[11px] tracking-normal text-accent">{p.featured}</span>
+          <span className="rounded-full border border-accent/40 px-2 py-0.5 font-sans text-[11px] font-semibold tracking-normal text-accent">{p.featured}</span>
         </h3>
-        <p className="mt-4 text-[15px] leading-relaxed text-muted">{item.desc}</p>
+        <Description text={item.desc} p={p} className="mt-4 text-[15px]" />
         <ul className="mt-5 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
           {item.highlights.map((h) => (
             <li key={h} className="flex gap-2.5">
@@ -101,8 +123,8 @@ function Compact({ project, t, p }) {
         <Shot project={project} title={item.title} className="aspect-[16/10] sm:order-1 sm:col-span-3 sm:mt-1" />
         <div className="sm:order-2 sm:col-span-5">
           <Meta project={project} t={t} p={p} />
-          <h3 className="mt-2 text-lg leading-snug font-medium transition-colors group-hover:text-accent">{item.title}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-muted">{item.desc}</p>
+          <h3 className="mt-2 font-display text-lg leading-snug font-bold tracking-[-0.02em] transition-colors group-hover:text-accent">{item.title}</h3>
+          <Description text={item.desc} p={p} className="mt-2 text-sm" />
           <Tags items={project.tags} className="mt-4" />
           <div className="mt-4">
             <Links project={project} p={p} />

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { links } from '../data'
 import { ArrowUpRight, Check, Copy } from './Icons'
+import { Kicker } from './Section'
 
 export default function Contact({ t }) {
   const c = t.contact
@@ -18,18 +19,18 @@ export default function Contact({ t }) {
 
   return (
     <section id="contact" aria-label={c.label} className="scroll-mt-20 py-14 sm:py-16 lg:scroll-mt-16 lg:py-20">
-      <p className="reveal flex items-center gap-3 font-mono text-xs tracking-[0.18em] text-subtle uppercase">
-        <span className="text-accent">08</span>
+      <Kicker index="08" className="reveal">
         {c.label}
-        <span className="h-px flex-1 bg-line" />
-      </p>
-      <h2 className="reveal mt-6 font-serif text-5xl leading-[1.02] tracking-tight text-balance sm:text-6xl">{c.title}</h2>
+      </Kicker>
+      <h2 className="reveal mt-6 font-display text-[2.6rem] leading-[1.02] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.5rem]">
+        {c.title}
+      </h2>
       <p className="reveal mt-5 leading-relaxed text-muted">{c.text}</p>
 
       <div className="reveal mt-10 flex flex-wrap items-center gap-3">
         <a
           href={`mailto:${links.email}`}
-          className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-accent-fg transition-transform hover:-translate-y-0.5"
+          className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-accent-fg transition-transform hover:-translate-y-0.5"
         >
           {c.email}
           <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -37,7 +38,7 @@ export default function Contact({ t }) {
         <button
           type="button"
           onClick={copyEmail}
-          className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 font-mono text-sm text-muted transition-colors hover:border-subtle hover:text-fg"
+          className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium text-muted transition-colors hover:border-subtle hover:text-fg"
         >
           {copied ? <Check className="size-4 text-emerald-500" /> : <Copy className="size-4" />}
           <span aria-live="polite">{copied ? c.copied : links.email}</span>

@@ -17,6 +17,7 @@ export const content = {
       menu: 'Open menu',
       close: 'Close menu',
       language: 'Language',
+      sections: 'Sections',
     },
     present: 'Present',
     months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
@@ -25,6 +26,7 @@ export const content = {
       status: 'Open to internships & collaborations',
       name: 'Shikhi Ibrahimov',
       role: 'Software Engineer',
+      place: 'Baku',
       intro:
         'I build full-stack web apps, AI features and test automation — and ship them to production. IT student in Baku with nine podium finishes at hackathons.',
       ctaContact: 'Get in touch',
@@ -39,7 +41,7 @@ export const content = {
     },
     about: {
       label: 'About',
-      title: 'I turn ideas into products people actually use.',
+      title: 'I turn ideas into products people actually use',
       paragraphs: [
         "I'm studying Information Technology at Odlar Yurdu University and Full Stack Web Development at Holberton School. I build full-stack web apps, AI features and test automation — and I care most about taking an idea all the way to a working product.",
         'At Neurotime I built an LLM chatbot with semantic search and Playwright test suites for UI and API flows. On my own I ship live platforms — Openly and KiberEduAz — on React / Next.js, NestJS and Supabase.',
@@ -68,7 +70,7 @@ export const content = {
         },
         aws: {
           role: 'AWS Student Builder Group Leader',
-          org: 'AWS Student Builder Group · Odlar Yurdu University',
+          org: 'Odlar Yurdu University',
           points: [
             'Lead a community of students at Odlar Yurdu University who are passionate about cloud computing.',
             'Organize workshops, tech talks and hands-on events where young people learn AWS services and cloud fundamentals.',
@@ -102,6 +104,8 @@ export const content = {
       code: 'Code',
       video: 'Demo video',
       more: 'More on GitHub',
+      readMore: 'Read more',
+      readLess: 'Show less',
       team: 'Team project',
       items: {
         seasentry: {
@@ -152,7 +156,7 @@ export const content = {
     },
     awards: {
       label: 'Awards',
-      title: 'Nine podiums in eleven months.',
+      title: 'Nine podiums in eleven months',
       places: { 1: 'Winner', 2: '2nd place', 3: '3rd place', secondPrize: 'Second Prize' },
       news: 'In the news',
       new: 'New',
@@ -280,14 +284,16 @@ export const content = {
       menu: 'Menyunu aç',
       close: 'Menyunu bağla',
       language: 'Dil',
+      sections: 'Bölmələr',
     },
     present: 'İndi',
     months: ['Yan', 'Fev', 'Mar', 'Apr', 'May', 'İyn', 'İyl', 'Avq', 'Sen', 'Okt', 'Noy', 'Dek'],
     location: 'Bakı, Azərbaycan',
     hero: {
-      status: 'Təcrübə proqramlarına və əməkdaşlığa açığam',
+      status: 'Təcrübəyə və əməkdaşlığa açığam',
       name: 'Şıxı İbrahimov',
       role: 'Proqram mühəndisi',
+      place: 'Bakı',
       intro:
         'Full-stack veb tətbiqlər, süni intellekt funksiyaları və test avtomatlaşdırması qurur, onları real istifadəyə çıxarıram. Bakıda İT tələbəsiyəm, hakatonlarda doqquz dəfə podiuma çıxmışam.',
       ctaContact: 'Əlaqə saxla',
@@ -302,7 +308,7 @@ export const content = {
     },
     about: {
       label: 'Haqqımda',
-      title: 'İdeyaları insanların həqiqətən istifadə etdiyi məhsullara çevirirəm.',
+      title: 'İdeyaları insanların həqiqətən istifadə etdiyi məhsullara çevirirəm',
       paragraphs: [
         'Odlar Yurdu Universitetində İnformasiya Texnologiyaları, Holberton School-da isə Full Stack Web Development üzrə təhsil alıram. Full-stack veb tətbiqlər, süni intellekt funksiyaları və test avtomatlaşdırması qururam — ən çox sevdiyim isə ideyanı işləyən məhsula qədər çatdırmaqdır.',
         'Neurotime-da semantik axtarışlı LLM çatbotu və UI/API axınları üçün Playwright test dəstləri hazırladım. Öz layihələrim kimi React / Next.js, NestJS və Supabase üzərində canlı platformalar — Openly və KiberEduAz — qurmuşam.',
@@ -331,7 +337,7 @@ export const content = {
         },
         aws: {
           role: 'AWS Student Builder Group lideri',
-          org: 'AWS Student Builder Group · Odlar Yurdu Universiteti',
+          org: 'Odlar Yurdu Universiteti',
           points: [
             'Odlar Yurdu Universitetində bulud texnologiyalarına maraq göstərən tələbələrdən ibarət icmaya rəhbərlik edirəm.',
             'Gənclərin AWS xidmətlərini və bulud texnologiyalarının əsaslarını öyrəndiyi seminarlar, texniki çıxışlar və praktiki tədbirlər təşkil edirəm.',
@@ -365,6 +371,8 @@ export const content = {
       code: 'Kod',
       video: 'Demo video',
       more: 'GitHub-da daha çox',
+      readMore: 'Daha çox oxu',
+      readLess: 'Daha az göstər',
       team: 'Komanda layihəsi',
       items: {
         seasentry: {
@@ -415,7 +423,7 @@ export const content = {
     },
     awards: {
       label: 'Mükafatlar',
-      title: 'On bir ayda doqquz podium.',
+      title: 'On bir ayda doqquz podium',
       places: { 1: 'Qalib', 2: '2-ci yer', 3: '3-cü yer', secondPrize: 'İkinci mükafat' },
       news: 'Xəbərlərdə',
       new: 'Yeni',
