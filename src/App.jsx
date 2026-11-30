@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react'
 import { content } from './content'
-import Nav from './components/Nav'
-import Hero from './components/Hero'
+import Sidebar, { MobileBar } from './components/Sidebar'
 import About from './components/About'
 import Experience from './components/Experience'
 import Projects from './components/Projects'
 import Awards from './components/Awards'
 import Education from './components/Education'
 import Skills from './components/Skills'
-import Marquee from './components/Marquee'
 import Recommendation from './components/Recommendation'
 import Press from './components/Press'
 import Contact, { Footer } from './components/Contact'
@@ -29,7 +27,7 @@ function BackToTop({ label }) {
       href="#top"
       aria-label={label}
       tabIndex={show ? 0 : -1}
-      className={`fixed right-4 bottom-4 z-40 grid size-11 place-items-center rounded-full bg-accent text-accent-fg shadow-lg shadow-black/20 transition-all duration-300 hover:-translate-y-1 sm:right-6 sm:bottom-6 ${
+      className={`fixed right-4 bottom-4 z-40 grid size-11 place-items-center rounded-full border border-line bg-surface text-fg shadow-lg shadow-black/20 transition-all duration-300 hover:-translate-y-1 sm:right-6 sm:bottom-6 ${
         show ? 'opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
       }`}
     >
@@ -68,7 +66,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0b0d10' : '#f7f7f4')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0a0a0b' : '#fafaf7')
     store('theme', theme)
   }, [theme])
 
@@ -93,17 +91,16 @@ export default function App() {
     return () => observer.disconnect()
   }, [])
 
-  // Feed the cursor position to whichever .spotlight card is under the pointer.
+  // Soft light that follows the cursor (desktop only).
   useEffect(() => {
+    const el = document.getElementById('cursor-glow')
+    if (!el || !window.matchMedia('(pointer: fine)').matches) return
     const onMove = (e) => {
-      const card = e.target instanceof Element ? e.target.closest('.spotlight') : null
-      if (!card) return
-      const r = card.getBoundingClientRect()
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`)
-      card.style.setProperty('--my', `${e.clientY - r.top}px`)
+      el.style.setProperty('--x', `${e.clientX}px`)
+      el.style.setProperty('--y', `${e.clientY}px`)
     }
-    document.addEventListener('pointermove', onMove, { passive: true })
-    return () => document.removeEventListener('pointermove', onMove)
+    window.addEventListener('pointermove', onMove, { passive: true })
+    return () => window.removeEventListener('pointermove', onMove)
   }, [])
 
   return (
@@ -114,21 +111,25 @@ export default function App() {
       >
         Skip to content
       </a>
-      <Nav t={t} lang={lang} setLang={setLang} theme={theme} setTheme={setTheme} />
-      <main>
-        <Hero t={t} />
-        <Marquee />
-        <About t={t} />
-        <Experience t={t} />
-        <Projects t={t} />
-        <Awards t={t} />
-        <Recommendation t={t} />
-        <Press t={t} />
-        <Education t={t} />
-        <Skills t={t} />
-        <Contact t={t} />
-      </main>
-      <Footer t={t} />
+      <div id="cursor-glow" aria-hidden="true" className="cursor-glow pointer-events-none fixed inset-0 z-0 hidden lg:block" />
+      <MobileBar t={t} lang={lang} setLang={setLang} theme={theme} setTheme={setTheme} />
+      <div className="relative mx-auto max-w-3xl px-6 sm:px-10 lg:max-w-7xl lg:px-16">
+        <div className="lg:flex lg:justify-between lg:gap-16">
+          <Sidebar t={t} lang={lang} setLang={setLang} theme={theme} setTheme={setTheme} />
+          <main className="pt-10 lg:w-[54%] lg:pt-0">
+            <About t={t} />
+            <Experience t={t} />
+            <Projects t={t} />
+            <Awards t={t} />
+            <Recommendation t={t} />
+            <Press t={t} />
+            <Education t={t} />
+            <Skills t={t} />
+            <Contact t={t} />
+            <Footer t={t} />
+          </main>
+        </div>
+      </div>
       <BackToTop label={t.footer.top} />
     </>
   )

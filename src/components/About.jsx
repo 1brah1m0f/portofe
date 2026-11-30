@@ -1,3 +1,4 @@
+import { stats } from '../data'
 import Section from './Section'
 
 export default function About({ t }) {
@@ -5,33 +6,28 @@ export default function About({ t }) {
 
   return (
     <Section id="about" index="01" label={a.label} title={a.title}>
-      <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
-        <div className="reveal space-y-5 text-[17px] leading-relaxed text-muted sm:text-lg">
-          {a.paragraphs.map((p) => (
-            <p key={p.slice(0, 24)}>{p}</p>
-          ))}
+      <div className="reveal space-y-5 leading-relaxed text-muted sm:text-[17px]">
+        {a.paragraphs.map((p) => (
+          <p key={p.slice(0, 24)}>{p}</p>
+        ))}
+      </div>
 
-          <div className="pt-4">
-            <p className="font-mono text-[13px] sm:text-xs tracking-wider text-muted uppercase">{a.mottoLabel}</p>
-            <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 font-display text-2xl font-bold text-fg sm:text-3xl">
-              {a.motto.map((word, i) => (
-                <span key={word} className="inline-flex items-center gap-3">
-                  {i > 0 && <span className="text-accent">→</span>}
-                  {word}
-                </span>
-              ))}
-            </p>
+      <dl className="reveal mt-12 hidden grid-cols-4 divide-x divide-line rounded-2xl border border-line bg-surface/60 lg:grid" style={{ '--d': 1 }}>
+        {stats.map((s) => (
+          <div key={s.id} className="flex flex-col-reverse justify-end px-5 py-5">
+            <dt className="mt-1 text-xs leading-snug text-subtle">{t.stats[s.id]}</dt>
+            <dd className="font-serif text-5xl leading-none">{s.value}</dd>
           </div>
-        </div>
+        ))}
+      </dl>
 
-        <dl className="reveal spotlight divide-y divide-line self-start rounded-2xl border border-line bg-surface" style={{ '--d': 1 }}>
-          {a.facts.map((f) => (
-            <div key={f.label} className="px-6 py-5">
-              <dt className="font-mono text-[13px] sm:text-xs tracking-wider text-muted uppercase">{f.label}</dt>
-              <dd className="mt-1.5 font-medium">{f.value}</dd>
-            </div>
-          ))}
-        </dl>
+      <div className="reveal mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3" style={{ '--d': 2 }}>
+        {a.facts.map((f) => (
+          <div key={f.label} className="bg-bg px-5 py-4">
+            <p className="font-mono text-[11px] tracking-[0.14em] text-subtle uppercase">{f.label}</p>
+            <p className="mt-1.5 text-sm leading-snug">{f.value}</p>
+          </div>
+        ))}
       </div>
     </Section>
   )

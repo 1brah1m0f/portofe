@@ -1,18 +1,24 @@
 import { skills } from '../data'
 import Section from './Section'
 
-function Group({ title, items }) {
+function Line({ title, children, index }) {
   return (
-    <div className="reveal spotlight rounded-3xl border border-line bg-surface p-6 sm:p-7">
-      <h3 className="font-mono text-[13px] sm:text-xs tracking-wider text-muted uppercase">{title}</h3>
-      <ul className="mt-4 flex flex-wrap gap-2">
-        {items.map((s) => (
-          <li key={s} className="rounded-lg border border-line bg-surface-2 px-3 py-1.5 text-[15px] sm:text-sm font-medium transition-colors hover:border-accent hover:text-accent">
-            {s}
-          </li>
-        ))}
-      </ul>
+    <div className="reveal grid gap-3 border-t border-line py-5 sm:grid-cols-8 sm:gap-6" style={{ '--d': index % 4 }}>
+      <h3 className="font-mono text-xs tracking-[0.14em] text-subtle uppercase sm:col-span-2 sm:pt-1">{title}</h3>
+      <div className="sm:col-span-6">{children}</div>
     </div>
+  )
+}
+
+function Chips({ items }) {
+  return (
+    <ul className="flex flex-wrap gap-2">
+      {items.map((s) => (
+        <li key={s} className="rounded-md border border-line bg-surface/60 px-2.5 py-1 text-sm transition-colors hover:border-accent/60 hover:text-accent">
+          {s}
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -20,29 +26,29 @@ export default function Skills({ t }) {
   const s = t.skills
 
   return (
-    <Section id="skills" index="08" label={s.label} title={s.title}>
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {skills.map((g) => (
-          <Group key={g.id} title={s.groups[g.id]} items={g.items} />
+    <Section id="skills" index="07" label={s.label} title={s.title}>
+      <div className="border-b border-line">
+        {skills.map((g, i) => (
+          <Line key={g.id} title={s.groups[g.id]} index={i}>
+            <Chips items={g.items} />
+          </Line>
         ))}
-        <Group title={s.groups.soft} items={s.soft} />
-
-        <div className="reveal rounded-3xl border border-line bg-surface p-6 sm:p-7">
-          <h3 className="font-mono text-[13px] sm:text-xs tracking-wider text-muted uppercase">{s.languagesTitle}</h3>
-          <ul className="mt-5 space-y-4">
+        <Line title={s.groups.soft} index={skills.length}>
+          <Chips items={s.soft} />
+        </Line>
+        <Line title={s.languagesTitle} index={skills.length + 1}>
+          <ul className="grid gap-4 sm:grid-cols-3">
             {s.languages.map((l) => (
               <li key={l.name}>
-                <div className="flex items-baseline justify-between gap-3 text-[15px] sm:text-sm">
-                  <span className="font-medium">{l.name}</span>
-                  <span className="text-muted">{l.level}</span>
-                </div>
-                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-2">
+                <p className="text-sm font-medium">{l.name}</p>
+                <p className="text-xs text-subtle">{l.level}</p>
+                <div className="mt-2 h-1 overflow-hidden rounded-full bg-surface-2">
                   <div className="h-full rounded-full bg-accent" style={{ width: `${l.value}%` }} />
                 </div>
               </li>
             ))}
           </ul>
-        </div>
+        </Line>
       </div>
     </Section>
   )

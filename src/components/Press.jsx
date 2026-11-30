@@ -1,42 +1,37 @@
 import { press } from '../data'
-import { ArrowUpRight, FileText } from './Icons'
+import { ArrowUpRight } from './Icons'
 import Section, { formatDate, pick } from './Section'
 
-function MentionCard({ item, t, p, index }) {
+function Mention({ item, t, p }) {
   return (
-    <a
-      href={pick(item.url, t)}
-      target="_blank"
-      rel="noreferrer"
-      className="reveal spotlight group flex flex-col overflow-hidden rounded-3xl border border-line bg-surface"
-      style={{ '--d': index }}
-    >
-      <div className="relative aspect-[4/3] overflow-hidden border-b border-line bg-surface-2">
-        <img
-          src={item.image}
-          alt={pick(item.title, t)}
-          loading="lazy"
-          className="size-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.05]"
-        />
-        <span className="absolute top-3 left-3 rounded-full bg-accent px-2.5 py-1 font-mono text-[11px] font-medium text-accent-fg">
-          {p.mentionBadge}
-        </span>
-      </div>
-      <div className="flex flex-1 flex-col p-6">
-        <div className="flex items-center justify-between gap-3 font-mono text-[13px] sm:text-xs">
-          <span className="truncate text-accent">{item.source}</span>
-          <time dateTime={item.date} className="shrink-0 text-muted">
-            {formatDate(item.date, t)}
-          </time>
+    <li className="reveal">
+      <a
+        href={pick(item.url, t)}
+        target="_blank"
+        rel="noreferrer"
+        className="group grid gap-4 transition-opacity duration-300 sm:grid-cols-8 sm:gap-6 lg:group-hover/list:opacity-50 lg:hover:opacity-100!"
+      >
+        <div className="overflow-hidden rounded-xl border border-line bg-surface-2 sm:col-span-3 sm:mt-1">
+          <img
+            src={item.image}
+            alt=""
+            loading="lazy"
+            className="aspect-[16/10] size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          />
         </div>
-        <h3 className="mt-4 font-display text-xl leading-snug font-bold tracking-tight">{pick(item.title, t)}</h3>
-        <p className="mt-3 text-[15px] leading-relaxed text-muted sm:text-sm">{p.items[item.id]}</p>
-        <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-[15px] font-semibold sm:text-sm">
-          {p.read}
-          <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </span>
-      </div>
-    </a>
+        <div className="sm:col-span-5">
+          <p className="flex flex-wrap gap-x-3 font-mono text-[11px] tracking-wide text-subtle uppercase">
+            <span className="text-accent">{item.source}</span>
+            <time dateTime={item.date}>{formatDate(item.date, t)}</time>
+          </p>
+          <h3 className="mt-2 leading-snug font-medium transition-colors group-hover:text-accent">
+            {pick(item.title, t)}
+            <ArrowUpRight className="ml-1 inline size-3.5 -translate-y-px transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted">{p.items[item.id]}</p>
+        </div>
+      </a>
+    </li>
   )
 }
 
@@ -46,39 +41,30 @@ export default function Press({ t }) {
   const events = press.filter((x) => x.kind === 'event')
 
   return (
-    <Section id="press" index="06" label={p.label} title={p.title}>
-      <p className="reveal -mt-4 mb-10 max-w-2xl text-[17px] leading-relaxed text-muted sm:-mt-8 sm:text-lg">{p.intro}</p>
+    <Section id="press" index="05" label={p.label} title={p.title}>
+      <p className="reveal -mt-4 mb-12 leading-relaxed text-muted">{p.intro}</p>
 
-      <div className="grid gap-6 md:grid-cols-3">
-        {mentions.map((item, i) => (
-          <MentionCard key={item.id} item={item} t={t} p={p} index={i} />
+      <ul className="group/list space-y-10">
+        {mentions.map((item) => (
+          <Mention key={item.id} item={item} t={t} p={p} />
         ))}
-      </div>
+      </ul>
 
-      <h3 className="reveal mt-14 font-mono text-[13px] tracking-wider text-muted uppercase sm:text-xs">{p.eventsTitle}</h3>
-      <ul className="reveal mt-4 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-surface">
+      <h3 className="reveal mt-16 font-mono text-xs tracking-[0.14em] text-subtle uppercase">{p.eventsTitle}</h3>
+      <ul className="reveal mt-4 border-t border-line">
         {events.map((item) => (
-          <li key={item.id}>
-            <a
-              href={pick(item.url, t)}
-              target="_blank"
-              rel="noreferrer"
-              className="group flex items-start gap-4 px-5 py-5 transition-colors hover:bg-surface-2/60 sm:px-7"
-            >
-              <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-xl bg-surface-2 text-accent">
-                <FileText className="size-5" />
+          <li key={item.id} className="border-b border-line">
+            <a href={pick(item.url, t)} target="_blank" rel="noreferrer" className="group grid gap-1 py-4 sm:grid-cols-8 sm:gap-6">
+              <span className="font-mono text-[11px] tracking-wide text-subtle uppercase sm:col-span-2 sm:pt-1">
+                {formatDate(item.date, t)}
               </span>
-              <span className="min-w-0 flex-1">
-                <span className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[13px] sm:text-xs">
-                  <span className="text-accent">{item.source}</span>
-                  <time dateTime={item.date} className="text-muted">
-                    {formatDate(item.date, t)}
-                  </time>
+              <span className="sm:col-span-6">
+                <span className="block text-[15px] leading-snug font-medium transition-colors group-hover:text-accent">
+                  {pick(item.title, t)}
+                  <ArrowUpRight className="ml-1 inline size-3.5 -translate-y-px" />
                 </span>
-                <span className="mt-1.5 block font-semibold leading-snug">{pick(item.title, t)}</span>
-                <span className="mt-1 block text-[15px] leading-relaxed text-muted sm:text-sm">{p.items[item.id]}</span>
+                <span className="mt-1 block text-xs text-subtle">{item.source}</span>
               </span>
-              <ArrowUpRight className="mt-1 size-4 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fg" />
             </a>
           </li>
         ))}
