@@ -3,19 +3,12 @@
 
 export const links = {
   email: 'shixiibrahimov@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/shixiibrahimov/',
+  linkedin: 'https://www.linkedin.com/in/shikhiibrahimov/',
   github: 'https://github.com/1brah1m0f',
   instagram: 'https://www.instagram.com/sixi.ibrahimli/',
-  cv: '/Shikhi_Ibrahimov_CV_Software_Engineer.pdf?v=b2bace421922',
+  cv: '/Shikhi_Ibrahimov_CV.pdf',
   recommendation: '/Shikhi_Ibrahimov_Recommendation_Orbit_Catapult.pdf',
 }
-
-export const stats = [
-  { id: 'awards', value: '9' },
-  { id: 'products', value: '6+' },
-  { id: 'repos', value: '35+' },
-  { id: 'summit', value: '1' },
-]
 
 export const experience = [
   {
@@ -49,29 +42,29 @@ export const experience = [
 // image: optional screenshot path in /public (e.g. '/projects/openly.png') — replaces the icon cover.
 export const projects = [
   {
-    id: 'openly',
-    image: '/projects/openly.jpg',
-    featured: true,
-    icon: 'globe',
-    start: '2026-09',
-    end: null,
-    tags: ['React', 'TypeScript', 'Supabase', 'Gemini AI', 'Resend', 'Tailwind'],
-    live: 'https://www.openlyapply.com',
-    video: 'https://www.instagram.com/reel/DeBmKUMqQhB/',
-    code: 'https://github.com/1brah1m0f/Voluntering-platform',
-  },
-  {
     id: 'seasentry',
     image: '/projects/seasentry.jpg',
     featured: true,
     team: true,
     icon: 'satellite',
     start: '2026-07',
-    end: '2026-09',
+    end: null,
     tags: ['Next.js 16', 'FastAPI', 'PostgreSQL', 'Leaflet', 'Satellite SAR', 'AI'],
-    live: 'https://seasentry.vercel.app',
+    live: 'https://seasentry.space',
     video: 'https://drive.google.com/file/d/1J9HH3rv2HppjuHZVmvWZBaTckl4_6wiX/view',
     code: 'https://github.com/Kanan-peoiks/Seasentry',
+  },
+  {
+    id: 'openly',
+    image: '/projects/openly.jpg',
+    featured: true,
+    icon: 'globe',
+    start: '2026-09',
+    end: '2026-11',
+    tags: ['React', 'TypeScript', 'Supabase', 'Gemini AI', 'Resend', 'Tailwind'],
+    live: 'https://www.openlyapply.com',
+    video: 'https://www.instagram.com/reel/DeBmKUMqQhB/',
+    code: 'https://github.com/1brah1m0f/Voluntering-platform',
   },
   {
     id: 'kiberedu',
@@ -90,7 +83,6 @@ export const projects = [
     icon: 'leaf',
     start: '2026',
     tags: ['Next.js 16', 'React 19', 'Prisma', 'PostgreSQL', 'Google Maps', 'Gemini AI'],
-    live: 'https://farmorfx.vercel.app',
     code: 'https://github.com/1brah1m0f/agro-turizm',
   },
   {
@@ -118,10 +110,18 @@ export const projects = [
 // place: numeric podium position or 'secondPrize' for the RC Code award
 // Optional news/posts shown under an award:
 //   news: [{ source: 'LinkedIn', url: 'https://...' }, { source: 'Instagram', url: '...' }]
-// isNew: highlights the most recent wins with a "New" badge
 export const awards = [
-  { id: 'healthtech', place: 2, date: '2026-11', isNew: true },
-  { id: 'humancities', place: 3, date: '2026-11', isNew: true },
+  {
+    id: 'netty',
+    place: 1,
+    date: '2026-12',
+    news: [
+      { source: 'InfoCity', url: 'https://infocity.tech/2026/12/netty-2026-az%C9%99rbaycanin-milli-internet-mukafatinin-qalibl%C9%99ri-elan-olundu/' },
+      { source: 'Far.az', url: 'https://far.az/137068-netty-2026-azerbaycanin-milli-internet-mukafatinin-qalibleri-elan-olundu.html' },
+    ],
+  },
+  { id: 'healthtech', place: 2, date: '2026-11' },
+  { id: 'humancities', place: 3, date: '2026-11' },
   { id: 'replit', place: 3, date: '2026-10' },
   {
     id: 'gamejam',
@@ -242,6 +242,14 @@ export const press = [
     },
   },
   {
+    id: 'netty',
+    kind: 'event',
+    source: 'InfoCity',
+    date: '2026-12-17',
+    title: 'NETTY 2026: Azərbaycanın Milli İnternet Mükafatının qalibləri elan olundu',
+    url: 'https://infocity.tech/2026/12/netty-2026-az%C9%99rbaycanin-milli-internet-mukafatinin-qalibl%C9%99ri-elan-olundu/',
+  },
+  {
     id: 'pgconnects',
     kind: 'event',
     source: 'PocketGamer.biz',
@@ -285,7 +293,7 @@ export const press = [
 
 export const education = [
   { id: 'oyu', start: '2025-09', end: null, url: 'https://oyu.edu.az' },
-  { id: 'holberton', start: '2025-11', end: null, url: 'https://holbertonschool.az/' },
+  { id: 'holberton', start: '2025-11', end: '2026-11', url: 'https://holbertonschool.az/' },
   { id: 'hit', start: '2026-07', end: '2026-09', url: 'https://vistar.az/' },
 ]
 

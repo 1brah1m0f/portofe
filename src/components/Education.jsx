@@ -1,29 +1,78 @@
+import { useEffect, useRef } from 'react'
 import { education } from '../data'
-import { ArrowUpRight } from './Icons'
-import Section, { Period, Row, RowList } from './Section'
+import { period, reducedMotion } from '../utils'
 
+// The diploma came in a white folder. Scrolling opens the cover.
 export default function Education({ t }) {
   const e = t.education
+  const folder = useRef(null)
+  const dialog = useRef(null)
+
+  useEffect(() => {
+    const el = folder.current
+    if (reducedMotion()) {
+      el.style.setProperty('--open', 1)
+      return
+    }
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const r = el.getBoundingClientRect()
+      const vh = window.innerHeight
+      const p = (vh * 0.8 - r.top) / (vh * 0.62)
+      const c = Math.max(0, Math.min(1, p))
+      el.style.setProperty('--open', (c * c * (3 - 2 * c)).toFixed(4))
+    }
+    const onScroll = () => {
+      raf ||= requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
 
   return (
-    <Section id="education" index="06" label={e.label} title={e.title}>
-      <RowList>
-        {education.map((ed) => {
-          const item = e.items[ed.id]
-          return (
-            <Row key={ed.id} aside={<Period start={ed.start} end={ed.end} t={t} />}>
-              <a href={ed.url} target="_blank" rel="noreferrer" className="block">
-                <h3 className="inline-flex items-baseline gap-1 font-display text-[17px] leading-snug font-semibold tracking-[-0.01em] transition-colors group-hover:text-accent">
-                  {item.title}
-                  <ArrowUpRight className="size-3.5 shrink-0 translate-y-px transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </h3>
-                <p className="mt-1 text-[15px] text-fg/80">{item.org}</p>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{item.note}</p>
-              </a>
-            </Row>
-          )
-        })}
-      </RowList>
-    </Section>
+    <section id="education" className="block education">
+      <div className="wrap edu-grid">
+        <div>
+          <h2>{e.title}</h2>
+          <ul className="schools">
+            {education.map((s) => {
+              const item = e.items[s.id]
+              return (
+                <li key={s.id}>
+                  <h3>{item.title}</h3>
+                  <p>
+                    <a href={s.url} target="_blank" rel="noreferrer">
+                      {item.org}
+                    </a>
+                  </p>
+                  <p className="date">{period(s.start, s.end, t)}</p>
+                  <p className="soft">{item.note}</p>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+        <div className="folder" ref={folder}>
+          <button type="button" className="sheet" onClick={() => dialog.current.showModal()} aria-label={e.open}>
+            <img src="/diploma.jpg" alt={e.diploma} width="1220" height="1734" loading="lazy" />
+          </button>
+          <div className="cover" aria-hidden="true">
+            <span>{e.cover}</span>
+            <i />
+          </div>
+        </div>
+      </div>
+      <dialog ref={dialog} className="viewer" onClick={() => dialog.current.close()} aria-label={e.diploma}>
+        <img src="/diploma.jpg" alt={e.diploma} loading="lazy" />
+        <button type="button">{t.nav.closeImage}</button>
+      </dialog>
+    </section>
   )
 }

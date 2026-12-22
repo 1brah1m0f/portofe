@@ -1,100 +1,109 @@
+import { useEffect, useRef } from 'react'
 import { awards } from '../data'
-import { ArrowUpRight, Globe, MapPin } from './Icons'
-import Section, { Row, RowList, formatDate, pick } from './Section'
+import { formatDate, pick, placeNumber, reducedMotion } from '../utils'
 
-// Gold / silver / bronze discs; the RC Code "Second Prize" counts as silver.
-const medalTone = {
-  1: 'from-[#fff1b8] via-[#f2c94c] to-[#b8860b] text-[#3d2c00]',
-  2: 'from-[#ffffff] via-[#d4d8de] to-[#8e959f] text-[#252a31]',
-  3: 'from-[#ffd9bd] via-[#d9915f] to-[#93512b] text-[#3a1a07]',
-}
-
-function Medal({ place, label }) {
-  const n = place === 'secondPrize' ? 2 : place
-  return (
-    <span
-      title={label}
-      className={`grid size-10 shrink-0 place-items-center rounded-full bg-linear-to-br font-display text-base font-extrabold shadow-[inset_0_-2px_4px_rgba(0,0,0,0.25),0_4px_14px_-4px_rgba(0,0,0,0.5)] ring-1 ring-black/10 ${medalTone[n]}`}
-    >
-      {n}
-    </span>
-  )
-}
-
-const placeStyle = {
-  1: 'bg-accent/15 text-accent',
-  2: 'bg-accent/15 text-accent',
-  3: 'bg-accent/15 text-accent',
-  secondPrize: 'bg-surface-2 text-muted',
+// Badges on a rail. Scrolling the rail (or the page past it) pushes them, and they swing back.
+function useSwing(rail) {
+  useEffect(() => {
+    const el = rail.current
+    if (!el || reducedMotion()) return
+    let raf = 0
+    let last = 0
+    let x = el.scrollLeft
+    let y = window.scrollY
+    const s = { a: 0, av: 0, b: 0, bv: 0 }
+    const tick = (now) => {
+      const dt = Math.min((now - last) / 1000, 0.032)
+      last = now
+      s.av += (-s.a * 60 - s.av * 3.4) * dt
+      s.a += s.av * dt
+      s.bv += (-s.b * 70 - s.bv * 4) * dt
+      s.b += s.bv * dt
+      el.style.setProperty('--sway', s.a.toFixed(3))
+      el.style.setProperty('--tilt', s.b.toFixed(3))
+      raf = Math.abs(s.a) + Math.abs(s.av) + Math.abs(s.b) + Math.abs(s.bv) > 0.05 ? requestAnimationFrame(tick) : 0
+    }
+    const wake = () => {
+      if (raf) return
+      last = performance.now()
+      raf = requestAnimationFrame(tick)
+    }
+    const clamp = (v, m) => Math.max(-m, Math.min(m, v))
+    const onRail = () => {
+      s.av = clamp(s.av + (el.scrollLeft - x) * 0.8, 48)
+      x = el.scrollLeft
+      wake()
+    }
+    const onPage = () => {
+      const d = window.scrollY - y
+      y = window.scrollY
+      const r = el.getBoundingClientRect()
+      if (r.bottom < 0 || r.top > window.innerHeight) return
+      s.bv = clamp(s.bv + d * 0.7, 70)
+      wake()
+    }
+    el.addEventListener('scroll', onRail, { passive: true })
+    window.addEventListener('scroll', onPage, { passive: true })
+    return () => {
+      cancelAnimationFrame(raf)
+      el.removeEventListener('scroll', onRail)
+      window.removeEventListener('scroll', onPage)
+    }
+  }, [rail])
 }
 
 export default function Awards({ t }) {
   const a = t.awards
-  const s = a.spotlight
+  const rail = useRef(null)
+  useSwing(rail)
+  const move = (d) => rail.current.scrollBy({ left: d * Math.min(rail.current.clientWidth * 0.8, 900), behavior: reducedMotion() ? 'auto' : 'smooth' })
 
   return (
-    <Section id="awards" index="04" label={a.label} title={a.title}>
-      <RowList>
-        {awards.map((aw) => {
+    <section id="awards" className="awards">
+      <div className="wrap awards-head">
+        <h2>{a.title}</h2>
+        <div className="rail-nav">
+          <button type="button" aria-label={a.prev} onClick={() => move(-1)}>
+            <svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
+          </button>
+          <button type="button" aria-label={a.next} onClick={() => move(1)}>
+            <svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
+          </button>
+        </div>
+      </div>
+      <ul className="rail" ref={rail} tabIndex={0} aria-label={a.title}>
+        {awards.map((aw, i) => {
           const item = a.items[aw.id]
           return (
-            <Row
-              key={aw.id}
-              aside={
-                <span className="flex items-center gap-3 sm:flex-col sm:items-start sm:gap-2.5">
-                  <Medal place={aw.place} label={a.places[aw.place]} />
-                  <time dateTime={aw.date}>{formatDate(aw.date, t)}</time>
-                </span>
-              }
-            >
-              <div className="flex flex-wrap items-center gap-2">
-                <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${placeStyle[aw.place]}`}>{a.places[aw.place]}</span>
-                {aw.isNew && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-500">
-                    <span className="size-1.5 rounded-full bg-emerald-500" />
-                    {a.new}
-                  </span>
-                )}
-              </div>
-              <h3 className="mt-2.5 font-display text-[17px] leading-snug font-semibold tracking-[-0.01em] transition-colors group-hover:text-accent">
-                {item.title}
-              </h3>
-              <p className="mt-1 text-sm text-muted">{item.org}</p>
-              {aw.news?.length > 0 && (
-                <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
-                  <span className="font-semibold tracking-[0.12em] text-subtle uppercase">{a.news}</span>
-                  {aw.news.map((n) => (
-                    <a
-                      key={n.source}
-                      href={pick(n.url, t)}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-0.5 font-medium text-fg/80 underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
-                    >
-                      {n.source}
-                      <ArrowUpRight className="size-3" />
-                    </a>
-                  ))}
+            <li key={aw.id} className={`pass ${aw.place === 1 ? 'first' : ''}`} style={{ '--k': 0.75 + ((i * 7) % 5) * 0.14 }}>
+              <span className="strap" aria-hidden="true" />
+              <div className="pass-card">
+                <span className="slot" aria-hidden="true" />
+                <p className="place">
+                  <span aria-hidden="true">{placeNumber(aw.place)}</span>
+                  <b>{a.places[aw.place]}</b>
                 </p>
-              )}
-            </Row>
+                <h3>{item.title}</h3>
+                <p className="org">{item.org}</p>
+                {aw.news && (
+                  <p className="news">
+                    {aw.news.map((n) => (
+                      <a key={n.source} href={pick(n.url, t)} target="_blank" rel="noreferrer">
+                        {n.source}
+                      </a>
+                    ))}
+                  </p>
+                )}
+                <time dateTime={aw.date}>{formatDate(aw.date, t)}</time>
+              </div>
+            </li>
           )
         })}
-      </RowList>
-
-      <article className="reveal relative mt-14 overflow-hidden rounded-2xl border border-line bg-surface/70 p-6 sm:p-8">
-        <div className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-accent/15 blur-3xl" />
-        <p className="relative flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-accent uppercase">
-          <Globe className="size-4" />
-          {s.kicker}
-        </p>
-        <h3 className="relative mt-4 font-display text-[1.75rem] leading-tight font-bold tracking-[-0.03em] sm:text-3xl">{s.title}</h3>
-        <p className="relative mt-4 text-[15px] leading-relaxed text-muted">{s.text}</p>
-        <p className="relative mt-6 inline-flex items-center gap-1.5 text-sm text-subtle">
-          <MapPin className="size-4" />
-          {s.place}
-        </p>
-      </article>
-    </Section>
+      </ul>
+      <div className="wrap shanghai">
+        <h3>{a.spotlight.title}</h3>
+        <p>{a.spotlight.text}</p>
+      </div>
+    </section>
   )
 }

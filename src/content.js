@@ -18,6 +18,8 @@ export const content = {
       close: 'Close menu',
       language: 'Language',
       sections: 'Sections',
+      closeImage: 'Close',
+      skip: 'Skip to content',
     },
     present: 'Present',
     months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
@@ -28,36 +30,25 @@ export const content = {
       role: 'Software Engineer',
       place: 'Baku',
       intro:
-        'I build full-stack web apps, AI features and test automation — and ship them to production. IT student in Baku with nine podium finishes at hackathons.',
+        'I build full-stack web apps, AI features and test automation, and ship them. IT student in Baku and co-founder of SeaSentry, which finds oil spills from satellite radar.',
       ctaContact: 'Get in touch',
       ctaCv: 'Download CV',
       photoAlt: 'Shikhi Ibrahimov',
-    },
-    stats: {
-      awards: 'Podium finishes',
-      products: 'Products built',
-      repos: 'Open-source repos',
-      summit: 'International summit',
+      flip: 'Flip the badge',
+      hint: 'Drag the badge',
     },
     about: {
       label: 'About',
-      title: 'I turn ideas into products people actually use',
+      title: 'About me',
       paragraphs: [
-        "I'm studying Information Technology at Odlar Yurdu University and Full Stack Web Development at Holberton School. I build full-stack web apps, AI features and test automation — and I care most about taking an idea all the way to a working product.",
-        'At Neurotime I built an LLM chatbot with semantic search and Playwright test suites for UI and API flows. On my own I ship live platforms — Openly and KiberEduAz — on React / Next.js, NestJS and Supabase.',
+        "I'm studying Information Technology at Odlar Yurdu University, and in November 2026 I finished the Full Stack program at Holberton School. What I care about most is taking an idea all the way to a working product.",
+        'As an intern at Neurotime I built an LLM chatbot with semantic search and Playwright test suites for UI and API flows. Since then I have helped launch SeaSentry, Openly and KiberEduAz.',
         'Outside of code, I lead the AWS Student Builder Group at Odlar Yurdu University, run Demo Days as Project Manager at Azerbaijan Startup Community, and coordinate programs at the OYU Startup & Incubation Center.',
-      ],
-      mottoLabel: 'My loop',
-      motto: ['Build', 'Learn', 'Ship', 'Repeat'],
-      facts: [
-        { label: 'Based in', value: 'Baku, Azerbaijan' },
-        { label: 'Focus', value: 'AI products · Full-stack · Cloud' },
-        { label: 'Languages', value: 'Azerbaijani (Native), Turkish (Native), English (B2)' },
       ],
     },
     experience: {
       label: 'Experience',
-      title: 'Where I’ve been building',
+      title: 'Where I’ve worked',
       items: {
         asc: {
           role: 'Project Manager',
@@ -72,24 +63,24 @@ export const content = {
           role: 'AWS Student Builder Group Leader',
           org: 'Odlar Yurdu University',
           points: [
-            'Lead a community of students at Odlar Yurdu University who are passionate about cloud computing.',
-            'Organize workshops, tech talks and hands-on events where young people learn AWS services and cloud fundamentals.',
-            'Help members gain practical, career-ready cloud skills.',
+            'Lead the student cloud computing community at Odlar Yurdu University.',
+            'Organize workshops, tech talks and hands-on events on AWS services and cloud fundamentals.',
+            'Help members build practical cloud skills.',
           ],
         },
         neurotime: {
-          role: 'Software Engineer',
+          role: 'Software Engineer Intern',
           org: 'Neurotime',
           points: [
-            'Developed an LLM-based chatbot with semantic search — integrated embedding models for data vectorization and connected vector databases for accurate, context-aware answers.',
-            'Designed and implemented automated test suites with Playwright and Python, covering end-to-end UI and API flows to keep the system reliable.',
+            'Developed an LLM-based chatbot with semantic search, using embedding models and vector databases to find the right context for each answer.',
+            'Designed and implemented automated test suites with Playwright and Python, covering end-to-end UI and API flows.',
           ],
         },
         oyu: {
           role: 'Coordinator & Project Manager',
           org: 'OYU Startup & Incubation Center',
           points: [
-            'Contribute as Coordinator and Project Manager at the OYU Incubation Center.',
+            'Form and mentor hackathon and ideathon teams at the center.',
             'Organize and coordinate tech events and innovation programs for students within the local startup ecosystem.',
           ],
         },
@@ -110,17 +101,17 @@ export const content = {
       items: {
         seasentry: {
           title: 'SeaSentry',
-          desc: 'A SpaceTech and AI solution for early oil-spill detection in the Caspian Sea, built by our team in the VISTAR Center of Excellence program (IDDA, Azercosmos, Israel Aerospace Industries & Holon Institute of Technology). Satellite SAR imagery is scanned for slicks, AI estimates risk and probable cause, and operators decide on the response — with spilled oil recovered as a resource. Presented at VISTAR Demo Day.',
+          desc: 'A startup that spots oil spills in the Caspian Sea on Sentinel-1 satellite radar images. AI flags a possible slick, a specialist confirms it, and the oil is recovered with a reusable sorbent made from cotton and walnut shells. I am a co-founder: I work on the web platform and lead business development. We started it in the VISTAR Center of Excellence program.',
           highlights: [
-            'Detect. Treat. Recycle.',
-            'Satellite SAR analysis with AI risk scoring',
-            'Human-in-the-loop response & cleanup planning',
-            'Live Caspian Sea map & PDF reports',
+            'Winner of NETTY 2026, Azerbaijan’s national internet award, in Technological Innovation & AI',
+            'Member of the NVIDIA Inception program',
+            'Finalist at Startup School 4 by Enterprise Azerbaijan',
+            'Accepted to Sabah City Venture Lab',
           ],
         },
         openly: {
           title: 'Openly',
-          desc: 'Openly helps young people from Azerbaijan find and apply for opportunities abroad. Programs like Erasmus+, the European Solidarity Corps and UN Volunteers offer youth exchanges, training and volunteering — often with travel, accommodation and food covered. The hard part is finding them in time: Openly brings them together in one place, reminds you before deadlines close and tracks what you’ve saved and applied to. Browse for free, no account needed.',
+          desc: 'Openly lists volunteering, youth exchange and training programs abroad for young people in Azerbaijan: Erasmus+, the European Solidarity Corps, UN Volunteers and others. Many of them cover travel, accommodation and food, but they are easy to miss. Openly sends a reminder before a deadline and tracks what you have saved and applied to. You can browse it for free without an account.',
           highlights: [
             'All opportunities in one place, with deadline reminders',
             'Openly Student: scholarships, universities & a step-by-step roadmap',
@@ -130,7 +121,7 @@ export const content = {
         },
         kiberedu: {
           title: 'KiberEdu.az',
-          desc: 'An interactive cybersecurity education platform that helps school students learn security in a simple, engaging and practical way. Teachers create virtual classes, assign challenges and track progress; students build real skills through hands-on tasks.',
+          desc: 'A cybersecurity course platform for school students. Teachers create virtual classes, assign challenges and follow progress. Students learn by solving hands-on tasks.',
           highlights: [
             '7 rooms across Red Team, Blue Team & GRC',
             'Points, daily streaks & leaderboards',
@@ -139,12 +130,12 @@ export const content = {
         },
         farmorfx: {
           title: 'FarMorfX',
-          desc: 'Azerbaijan’s agritourism platform — “Rediscover the village”. Travelers discover and book farms, gardens and rural stays on a map, meet local farmers and earn coins they can exchange for partner discounts, while farm owners list and manage their places.',
+          desc: 'An agritourism platform for Azerbaijan. Travelers find and book farms, gardens and rural stays on a map, and earn coins they can exchange for partner discounts. Farm owners list and manage their own places.',
           highlights: ['Map-based discovery & booking with QR check-in', 'Reviews, ratings & owner dashboard', 'AI recommendations & chatbot'],
         },
         nextevent: {
           title: 'NextEvent',
-          desc: 'An event management platform to create, discover and join events. Users manage their own events, join public ones and explore upcoming activities by interest — with an interactive map to see what’s happening nearby.',
+          desc: 'A platform for creating events and joining them. Users manage their own events, follow topics they are interested in and see what is happening nearby on a map.',
           highlights: ['Create & manage your own events', 'Interest-based discovery', 'Interactive map of nearby events'],
         },
         asc: {
@@ -156,12 +147,15 @@ export const content = {
     },
     awards: {
       label: 'Awards',
-      title: 'Nine podiums in eleven months',
+      title: 'Ten awards in 2026',
+      prev: 'Previous awards',
+      next: 'More awards',
       places: { 1: 'Winner', 2: '2nd place', 3: '3rd place', secondPrize: 'Second Prize' },
       news: 'In the news',
       new: 'New',
       items: {
-        healthtech: { title: '“HealthTech & Future of Healthcare” Baku Ideathon', org: 'INNONATION Program' },
+        netty: { title: 'NETTY 2026, Technological Innovation & AI', org: 'National Internet Award, won with SeaSentry' },
+        healthtech: { title: '“HealthTech & Future of Healthcare” Baku Ideathon', org: 'INNONATION Program', short: 'HealthTech Baku Ideathon' },
         humancities: { title: 'Human-Centered Cities Hackathon', org: 'Azerbaijan Youth Foundation' },
         replit: { title: 'Replit AI & Dev Hackathon', org: 'Replit Baku' },
         gamejam: { title: 'OYU Game Jam Hackathon', org: 'Xsolla & Odlar Yurdu University' },
@@ -174,28 +168,31 @@ export const content = {
       spotlight: {
         kicker: 'Conference · Jul 2026',
         title: 'PG Connects Shanghai 2026',
-        text: 'After the Xsolla Game Jam, I was invited to Shanghai for the Pocket Gamer Connects Summit 2026. I presented my own project, met dozens of developers, investors and publishers, and built meaningful relationships with people from every corner of the gaming industry.',
+        text: 'The Xsolla Game Jam result got me an invitation to the Pocket Gamer Connects Summit in Shanghai. I presented my own project there and met dozens of developers, investors and publishers.',
         place: 'Shanghai, China',
       },
     },
     education: {
       label: 'Education',
-      title: 'Learning, always',
+      title: 'Holberton, finished at 93%',
+      diploma: 'Holberton School Azerbaijan diploma in Full Stack Development, overall performance 93%, November 2026',
+      open: 'Open the diploma',
+      cover: 'Diploma',
       items: {
         oyu: {
           title: 'Bachelor of Information Technology',
           org: 'Odlar Yurdu University',
-          note: 'Software and applications development and analysis · EQF level 6',
+          note: 'Software and applications development and analysis, EQF level 6',
         },
         holberton: {
-          title: 'Full Stack Web Development',
+          title: 'Full Stack Development',
           org: 'Holberton School Azerbaijan',
-          note: 'Certification program',
+          note: 'Diploma, overall performance 93%',
         },
         hit: {
           title: 'Entrepreneurship, Satellite Technology & AI',
           org: 'Holon Institute of Technology',
-          note: 'VISTAR Center of Excellence program with IDDA, Azercosmos & Israel Aerospace Industries — SeaSentry team, Demo Day',
+          note: 'VISTAR Center of Excellence program with IDDA, Azercosmos & Israel Aerospace Industries. SeaSentry team, presented at Demo Day',
         },
       },
     },
@@ -216,21 +213,22 @@ export const content = {
       soft: ['Event management', 'Team communication & coordination', 'Problem solving', 'Project management', 'Hackathons', 'Algorithms'],
       languagesTitle: 'Spoken languages',
       languages: [
-        { name: 'Azerbaijani', level: 'Native', value: 100 },
-        { name: 'Turkish', level: 'Native', value: 100 },
-        { name: 'English', level: 'B2 · Upper-intermediate', value: 70 },
+        { name: 'Azerbaijani', level: 'Native' },
+        { name: 'Turkish', level: 'Native' },
+        { name: 'English', level: 'B1' },
+        { name: 'Russian', level: 'Elementary' },
       ],
     },
     contact: {
       label: 'Contact',
-      title: 'Let’s build something together',
-      text: 'Have a project, an internship, a hackathon team — or just want to connect? My inbox is open.',
+      title: 'Write to me',
+      text: 'About an internship, a project, a hackathon team, or just to say hello.',
       email: 'Send an email',
       copy: 'Copy email',
       copied: 'Copied!',
     },
     footer: {
-      built: 'Designed & built with React and Tailwind CSS.',
+      built: 'Built with React and Three.js.',
       top: 'Back to top',
     },
     recommendation: {
@@ -248,7 +246,7 @@ export const content = {
     press: {
       label: 'Press',
       title: 'In the news',
-      intro: 'What universities, schools and media have written about my work — and about the events I took part in.',
+      intro: 'Articles about my work and about events I took part in.',
       read: 'Read the article',
       mentionBadge: 'Mentions me',
       eventsTitle: 'Coverage of events I took part in',
@@ -285,6 +283,8 @@ export const content = {
       close: 'Menyunu bağla',
       language: 'Dil',
       sections: 'Bölmələr',
+      closeImage: 'Bağla',
+      skip: 'Məzmuna keç',
     },
     present: 'İndi',
     months: ['Yan', 'Fev', 'Mar', 'Apr', 'May', 'İyn', 'İyl', 'Avq', 'Sen', 'Okt', 'Noy', 'Dek'],
@@ -295,36 +295,25 @@ export const content = {
       role: 'Proqram mühəndisi',
       place: 'Bakı',
       intro:
-        'Full-stack veb tətbiqlər, süni intellekt funksiyaları və test avtomatlaşdırması qurur, onları real istifadəyə çıxarıram. Bakıda İT tələbəsiyəm, hakatonlarda doqquz dəfə podiuma çıxmışam.',
+        'Full-stack veb tətbiqlər, süni intellekt funksiyaları və test avtomatlaşdırması qurub istifadəyə verirəm. Bakıda İT tələbəsiyəm və peyk radarı ilə neft ləkələrini tapan SeaSentry-nin həmtəsisçisiyəm.',
       ctaContact: 'Əlaqə saxla',
       ctaCv: 'CV-ni yüklə',
       photoAlt: 'Şıxı İbrahimov',
-    },
-    stats: {
-      awards: 'Podium yeri',
-      products: 'Qurduğum məhsul',
-      repos: 'Açıq repozitoriya',
-      summit: 'Beynəlxalq sammit',
+      flip: 'Beyci çevir',
+      hint: 'Beyci tutub dart',
     },
     about: {
       label: 'Haqqımda',
-      title: 'İdeyaları insanların həqiqətən istifadə etdiyi məhsullara çevirirəm',
+      title: 'Haqqımda',
       paragraphs: [
-        'Odlar Yurdu Universitetində İnformasiya Texnologiyaları, Holberton School-da isə Full Stack Web Development üzrə təhsil alıram. Full-stack veb tətbiqlər, süni intellekt funksiyaları və test avtomatlaşdırması qururam — ən çox sevdiyim isə ideyanı işləyən məhsula qədər çatdırmaqdır.',
-        'Neurotime-da semantik axtarışlı LLM çatbotu və UI/API axınları üçün Playwright test dəstləri hazırladım. Öz layihələrim kimi React / Next.js, NestJS və Supabase üzərində canlı platformalar — Openly və KiberEduAz — qurmuşam.',
+        'Odlar Yurdu Universitetində İnformasiya Texnologiyaları oxuyuram, 2026-cı ilin noyabrında Holberton School-un Full Stack proqramını bitirdim. Ən çox sevdiyim iş ideyanı işləyən məhsula qədər çatdırmaqdır.',
+        'Neurotime-da təcrübəçi kimi semantik axtarışlı LLM çatbotu və UI/API axınları üçün Playwright test dəstləri hazırladım. Sonra SeaSentry, Openly və KiberEduAz-ın qurulmasında iştirak etdim.',
         'Koddan kənarda Odlar Yurdu Universitetində AWS Student Builder Group-a rəhbərlik edir, Azerbaijan Startup Community-də layihə meneceri kimi Demo Day-ləri təşkil edir və OYU Startap və İnkubasiya Mərkəzində proqramları koordinasiya edirəm.',
-      ],
-      mottoLabel: 'Prinsipim',
-      motto: ['Qur', 'Öyrən', 'Yayımla', 'Təkrarla'],
-      facts: [
-        { label: 'Yaşadığım yer', value: 'Bakı, Azərbaycan' },
-        { label: 'Fokus', value: 'Sİ məhsulları · Full-stack · Bulud' },
-        { label: 'Dillər', value: 'Azərbaycan dili (ana dili), türk dili (ana dili), ingilis dili (B2)' },
       ],
     },
     experience: {
       label: 'Təcrübə',
-      title: 'Harada nə qurmuşam',
+      title: 'Harada işləmişəm',
       items: {
         asc: {
           role: 'Layihə meneceri',
@@ -339,16 +328,16 @@ export const content = {
           role: 'AWS Student Builder Group lideri',
           org: 'Odlar Yurdu Universiteti',
           points: [
-            'Odlar Yurdu Universitetində bulud texnologiyalarına maraq göstərən tələbələrdən ibarət icmaya rəhbərlik edirəm.',
+            'Odlar Yurdu Universitetində tələbələrin bulud texnologiyaları icmasına rəhbərlik edirəm.',
             'Gənclərin AWS xidmətlərini və bulud texnologiyalarının əsaslarını öyrəndiyi seminarlar, texniki çıxışlar və praktiki tədbirlər təşkil edirəm.',
-            'Üzvlərin karyera üçün hazır, praktiki bulud bacarıqları qazanmasına kömək edirəm.',
+            'Üzvlərə praktiki bulud bacarıqları qazanmaqda kömək edirəm.',
           ],
         },
         neurotime: {
-          role: 'Proqram mühəndisi',
+          role: 'Proqram mühəndisi, təcrübəçi',
           org: 'Neurotime',
           points: [
-            'Semantik axtarış imkanlı LLM əsaslı çatbot sistemi hazırladım — məlumatların vektorlaşdırılması üçün embedding modellərini inteqrasiya etdim və dəqiq, kontekstə uyğun cavablar üçün vektor verilənlər bazalarını qoşdum.',
+            'Semantik axtarış imkanlı LLM əsaslı çatbot hazırladım: hər cavab üçün lazımi kontekst embedding modelləri və vektor bazası ilə tapılır.',
             'Playwright və Python ilə UI və API axınlarını uçdan-uca yoxlayan avtomatlaşdırılmış test dəstləri hazırlayıb tətbiq etdim.',
           ],
         },
@@ -356,7 +345,7 @@ export const content = {
           role: 'Koordinator və layihə meneceri',
           org: 'OYU Startap və İnkubasiya Mərkəzi',
           points: [
-            'OYU İnkubasiya Mərkəzində koordinator və layihə meneceri kimi fəaliyyət göstərirəm.',
+            'Mərkəzdə hakaton və ideyaton komandaları qurur, onlara mentorluq edirəm.',
             'Yerli startap ekosistemində tələbələr üçün texnologiya tədbirləri və innovasiya proqramları təşkil edir və koordinasiya edirəm.',
           ],
         },
@@ -377,17 +366,17 @@ export const content = {
       items: {
         seasentry: {
           title: 'SeaSentry',
-          desc: 'Xəzər dənizində neft dağılmalarını erkən aşkarlamaq üçün kosmik texnologiya və süni intellekt əsaslı həll. VISTAR Mükəmməllik Mərkəzinin proqramında (İRİA, Azercosmos, Israel Aerospace Industries və Holon Texnologiya İnstitutu) komandamızla hazırladıq. Peyk SAR təsvirləri ləkələr üçün analiz edilir, süni intellekt risk və ehtimal olunan səbəbi qiymətləndirir, operatorlar isə cavab tədbirinə qərar verir — dağılan neft isə resurs kimi geri qazanılır. VISTAR Demo Day-də təqdim olundu.',
+          desc: 'Xəzər dənizindəki neft ləkələrini Sentinel-1 peykinin radar şəkillərindən tapan startap. Süni intellekt şübhəli ləkəni göstərir, mütəxəssis təsdiqləyir, neft isə pambıq və qoz qabığından hazırlanan, təkrar istifadə olunan sorbentlə yığılır. Həmtəsisçiyəm: veb platforma üzərində işləyir və biznesin inkişafına cavabdehəm. Layihəyə VISTAR Mükəmməllik Mərkəzinin proqramında başlamışıq.',
           highlights: [
-            'Aşkarla. Təmizlə. Təkrar emal et.',
-            'Peyk SAR analizi və Sİ ilə risk qiymətləndirməsi',
-            'İnsan nəzarətli cavab və təmizləmə planlaması',
-            'Canlı Xəzər xəritəsi və PDF hesabatlar',
+            'Azərbaycanın Milli İnternet Mükafatı NETTY 2026-nın “Texnoloji innovasiyalar və süni intellekt” üzrə qalibi',
+            'NVIDIA Inception proqramının üzvü',
+            'Enterprise Azerbaijan-ın Startup School 4 proqramının finalçısı',
+            'Sabah City Venture Lab-a qəbul olunub',
           ],
         },
         openly: {
           title: 'Openly',
-          desc: 'Openly Azərbaycan gənclərinə xaricdəki imkanları tapmağa və onlara müraciət etməyə kömək edir. Erasmus+, Avropa Həmrəylik Korpusu və BMT Könüllüləri kimi proqramlar gənclər mübadiləsi, təlim və könüllülük imkanları təklif edir — çox vaxt yol, yaşayış və qida xərcləri qarşılanır. Çətin olan onları vaxtında tapmaqdır: Openly bu imkanları bir yerə toplayır, son tarixlərdən əvvəl xatırladır və saxladığın, müraciət etdiyin proqramları izləyir. Hesab açmadan pulsuz baxa bilərsən.',
+          desc: 'Openly Azərbaycan gəncləri üçün xaricdəki könüllülük, gənclər mübadiləsi və təlim proqramlarını toplayır: Erasmus+, Avropa Həmrəylik Korpusu, BMT Könüllüləri və başqaları. Çoxunda yol, yaşayış və yemək qarşılanır, amma onları vaxtında tapmaq çətindir. Openly son tarixdən əvvəl xatırladır, saxladığın və müraciət etdiyin proqramları izləyir. Hesab açmadan pulsuz baxmaq olur.',
           highlights: [
             'Bütün imkanlar bir yerdə, son tarix xatırlatmaları ilə',
             'Openly Student: təqaüdlər, universitetlər və addım-addım yol xəritəsi',
@@ -397,7 +386,7 @@ export const content = {
         },
         kiberedu: {
           title: 'KiberEdu.az',
-          desc: 'Məktəblilərə kibertəhlükəsizliyi sadə, maraqlı və praktiki şəkildə öyrədən interaktiv təhsil platforması. Müəllimlər virtual siniflər yaradır, tapşırıqlar verir və irəliləyişi izləyir; şagirdlər isə praktiki tapşırıqlarla real bacarıqlar qazanır.',
+          desc: 'Məktəblilər üçün kibertəhlükəsizlik platforması. Müəllimlər virtual sinif yaradır, tapşırıq verir və irəliləyişi izləyir. Şagirdlər praktiki tapşırıqları həll edərək öyrənir.',
           highlights: [
             'Red Team, Blue Team və GRC üzrə 7 otaq',
             'Xallar, gündəlik seriyalar və reytinq cədvəlləri',
@@ -406,12 +395,12 @@ export const content = {
         },
         farmorfx: {
           title: 'FarMorfX',
-          desc: 'Azərbaycanın aqroturizm platforması — “Kəndi yenidən kəşf et”. Səyahətçilər xəritədə fermaları, bağları və kənd evlərini tapıb rezerv edir, yerli fermerlərlə tanış olur və alışlardan qazandıqları coin-ləri tərəfdaş endirimlərinə dəyişir; ferma sahibləri isə öz məkanlarını əlavə edib idarə edir.',
+          desc: 'Azərbaycan üçün aqroturizm platforması. Səyahətçilər xəritədə ferma, bağ və kənd evlərini tapıb rezerv edir, qazandıqları coin-ləri tərəfdaş endirimlərinə dəyişir. Ferma sahibləri öz məkanlarını özləri əlavə edib idarə edir.',
           highlights: ['Xəritə üzərində kəşf və QR ilə təsdiqlənən rezervasiya', 'Rəylər, reytinqlər və sahibkar paneli', 'Sİ tövsiyələri və çatbot'],
         },
         nextevent: {
           title: 'NextEvent',
-          desc: 'Tədbirləri yaratmaq, kəşf etmək və onlara qoşulmaq üçün platforma. İstifadəçilər öz tədbirlərini idarə edir, açıq tədbirlərə qoşulur və maraqlarına uyğun yaxınlaşan fəaliyyətləri tapır — interaktiv xəritə ilə yaxınlıqdakı tədbirləri görmək asandır.',
+          desc: 'Tədbir yaratmaq və tədbirlərə qoşulmaq üçün platforma. İstifadəçilər öz tədbirlərini idarə edir, maraqlarına uyğun olanları izləyir, yaxınlıqdakıları xəritədə görür.',
           highlights: ['Öz tədbirlərini yarat və idarə et', 'Maraqlara əsaslanan kəşf', 'Yaxınlıqdakı tədbirlərin interaktiv xəritəsi'],
         },
         asc: {
@@ -423,17 +412,20 @@ export const content = {
     },
     awards: {
       label: 'Mükafatlar',
-      title: 'On bir ayda doqquz podium',
+      title: '2026-da on mükafat',
+      prev: 'Əvvəlki mükafatlar',
+      next: 'Digər mükafatlar',
       places: { 1: 'Qalib', 2: '2-ci yer', 3: '3-cü yer', secondPrize: 'İkinci mükafat' },
       news: 'Xəbərlərdə',
       new: 'Yeni',
       items: {
-        healthtech: { title: '“HealthTech & Future of Healthcare” Bakı ideyatonu', org: 'INNONATION proqramı' },
+        netty: { title: 'NETTY 2026, Texnoloji innovasiyalar və süni intellekt', org: 'Milli İnternet Mükafatı, SeaSentry ilə' },
+        healthtech: { title: '“HealthTech & Future of Healthcare” Bakı ideyatonu', org: 'INNONATION proqramı', short: 'HealthTech Bakı ideyatonu' },
         humancities: { title: '“Human-Centered Cities” hakatonu', org: 'Azərbaycan Gənclər Fondu' },
         replit: { title: 'Replit AI & Dev hakatonu', org: 'Replit Baku' },
         gamejam: { title: 'OYU Game Jam hakatonu', org: 'Xsolla və Odlar Yurdu Universiteti' },
         farm2tour: { title: '“Farm2Tour” hakatonu', org: 'Aqrar İnkişaf Könüllüləri' },
-        rccode: { title: '“RC Code” proqramlaşdırma yarışması', org: 'RobotChallenge Azerbaijan' },
+        rccode: { title: '“RC Code” proqramlaşdırma yarışması', org: 'RobotChallenge Azerbaijan', short: 'RC Code yarışması' },
         azcon: { title: 'AZCON Future Tech: Nəqliyyat, Telekom və Sİ çağırışı', org: 'Holberton School və AZCON' },
         gencvizyon: { title: 'GəncVizyon 2026', org: 'Azərbaycan Gənclər Fondu' },
         ai4cyber: { title: 'Ai4Cyber hakatonu', org: 'Holberton School' },
@@ -441,28 +433,31 @@ export const content = {
       spotlight: {
         kicker: 'Konfrans · İyl 2026',
         title: 'PG Connects Şanxay 2026',
-        text: 'Xsolla Game Jam-dən sonra Şanxaya, Pocket Gamer Connects Summit 2026-ya dəvət aldım. Öz layihəmi təqdim etdim, onlarla tərtibatçı, investor və naşirlə tanış oldum, dünyanın hər yerindən oyun sənayesində çalışan insanlarla dəyərli əlaqələr qurdum.',
+        text: 'Xsolla Game Jam-dəki nəticəyə görə Şanxaya, Pocket Gamer Connects Summit-ə dəvət aldım. Orada öz layihəmi təqdim etdim, onlarla tərtibatçı, investor və naşirlə tanış oldum.',
         place: 'Şanxay, Çin',
       },
     },
     education: {
       label: 'Təhsil',
-      title: 'Daim öyrənirəm',
+      title: 'Holberton-u 93% ilə bitirdim',
+      diploma: 'Holberton School Azerbaijan-ın Full Stack Development diplomu, ümumi nəticə 93%, noyabr 2026',
+      open: 'Diplomu aç',
+      cover: 'Diplom',
       items: {
         oyu: {
           title: 'İnformasiya Texnologiyaları üzrə bakalavr',
           org: 'Odlar Yurdu Universiteti',
-          note: 'Proqram təminatı və tətbiqlərin hazırlanması və təhlili · EQF 6-cı səviyyə',
+          note: 'Proqram təminatı və tətbiqlərin hazırlanması və təhlili, EQF 6-cı səviyyə',
         },
         holberton: {
-          title: 'Full Stack Web Development',
+          title: 'Full Stack Development',
           org: 'Holberton School Azərbaycan',
-          note: 'Sertifikat proqramı',
+          note: 'Diplom, ümumi nəticə 93%',
         },
         hit: {
           title: 'Sahibkarlıq, peyk texnologiyaları və süni intellekt',
           org: 'Holon Texnologiya İnstitutu',
-          note: 'İRİA, Azercosmos və Israel Aerospace Industries ilə VISTAR Mükəmməllik Mərkəzi proqramı — SeaSentry komandası, Demo Day',
+          note: 'İRİA, Azercosmos və Israel Aerospace Industries ilə VISTAR Mükəmməllik Mərkəzi proqramı. SeaSentry komandası, Demo Day-də təqdimat',
         },
       },
     },
@@ -483,21 +478,22 @@ export const content = {
       soft: ['Tədbir idarəetməsi', 'Komanda daxili ünsiyyət və koordinasiya', 'Problem həlli', 'Layihə idarəetməsi', 'Hakatonlar', 'Alqoritmlər'],
       languagesTitle: 'Danışıq dilləri',
       languages: [
-        { name: 'Azərbaycan dili', level: 'Ana dili', value: 100 },
-        { name: 'Türk dili', level: 'Ana dili', value: 100 },
-        { name: 'İngilis dili', level: 'B2 · Orta-yuxarı', value: 70 },
+        { name: 'Azərbaycan dili', level: 'Ana dili' },
+        { name: 'Türk dili', level: 'Ana dili' },
+        { name: 'İngilis dili', level: 'B1' },
+        { name: 'Rus dili', level: 'Başlanğıc' },
       ],
     },
     contact: {
       label: 'Əlaqə',
-      title: 'Gəlin birlikdə nəsə quraq',
-      text: 'Layihə, təcrübə proqramı, hakaton komandası və ya sadəcə tanışlıq üçün — yazmaqdan çəkinməyin.',
+      title: 'Mənə yaz',
+      text: 'Təcrübə proqramı, layihə, hakaton komandası üçün və ya sadəcə tanış olmaq üçün.',
       email: 'E-poçt göndər',
       copy: 'E-poçtu kopyala',
       copied: 'Kopyalandı!',
     },
     footer: {
-      built: 'React və Tailwind CSS ilə dizayn edilib və qurulub.',
+      built: 'React və Three.js ilə qurulub.',
       top: 'Yuxarı qayıt',
     },
     recommendation: {
@@ -517,7 +513,7 @@ export const content = {
     press: {
       label: 'Mətbuat',
       title: 'Xəbərlərdə',
-      intro: 'Universitetlərin, məktəblərin və medianın işim haqqında yazdıqları — və iştirak etdiyim tədbirlər barədə xəbərlər.',
+      intro: 'İşim və iştirak etdiyim tədbirlər haqqında yazılar.',
       read: 'Məqaləni oxu',
       mentionBadge: 'Məndən bəhs edir',
       eventsTitle: 'İştirak etdiyim tədbirlər haqqında',

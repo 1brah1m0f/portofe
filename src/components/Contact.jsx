@@ -1,13 +1,10 @@
 import { useState } from 'react'
 import { links } from '../data'
-import { ArrowUpRight, Check, Copy } from './Icons'
-import { Kicker } from './Section'
 
 export default function Contact({ t }) {
   const c = t.contact
   const [copied, setCopied] = useState(false)
-
-  const copyEmail = async () => {
+  const copy = async () => {
     try {
       await navigator.clipboard.writeText(links.email)
       setCopied(true)
@@ -16,59 +13,26 @@ export default function Contact({ t }) {
       window.location.href = `mailto:${links.email}`
     }
   }
-
   return (
-    <section id="contact" aria-label={c.label} className="scroll-mt-20 py-14 sm:py-16 lg:scroll-mt-16 lg:py-20">
-      <Kicker index="08" className="reveal">
-        {c.label}
-      </Kicker>
-      <h2 className="reveal mt-6 font-display text-[2.6rem] leading-[1.02] font-extrabold tracking-[-0.045em] text-balance sm:text-[3.5rem]">
-        {c.title}
-      </h2>
-      <p className="reveal mt-5 leading-relaxed text-muted">{c.text}</p>
-
-      <div className="reveal mt-10 flex flex-wrap items-center gap-3">
-        <a
-          href={`mailto:${links.email}`}
-          className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-accent-fg transition-transform hover:-translate-y-0.5"
-        >
-          {c.email}
-          <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+    <footer id="contact" className="contact">
+      <div className="wrap">
+        <h2>{c.title}</h2>
+        <p>{c.text}</p>
+        <a className="mail" href={`mailto:${links.email}`}>
+          {links.email}
         </a>
-        <button
-          type="button"
-          onClick={copyEmail}
-          className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium text-muted transition-colors hover:border-subtle hover:text-fg"
-        >
-          {copied ? <Check className="size-4 text-emerald-500" /> : <Copy className="size-4" />}
-          <span aria-live="polite">{copied ? c.copied : links.email}</span>
-        </button>
+        <div className="actions">
+          <button type="button" className="btn dark" onClick={copy}>
+            <span aria-live="polite">{copied ? c.copied : c.copy}</span>
+          </button>
+          <a href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href={links.github} target="_blank" rel="noreferrer">GitHub</a>
+          <a href={links.instagram} target="_blank" rel="noreferrer">Instagram</a>
+        </div>
+        <p className="colophon">
+          © {new Date().getFullYear()} {t.hero.name}. {t.footer.built}
+        </p>
       </div>
-
-      <ul className="reveal mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm">
-        {[
-          ['LinkedIn', links.linkedin],
-          ['GitHub', links.github],
-          ['Instagram', links.instagram],
-        ].map(([label, href]) => (
-          <li key={label}>
-            <a href={href} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-1 text-muted transition-colors hover:text-fg">
-              {label}
-              <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )
-}
-
-export function Footer({ t }) {
-  return (
-    <footer className="border-t border-line py-10 text-sm text-subtle">
-      <p>
-        © {new Date().getFullYear()} {t.hero.name}. {t.footer.built}
-      </p>
     </footer>
   )
 }
