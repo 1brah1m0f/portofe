@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react'
-import { education } from '../data'
+import { education, links } from '../data'
 import { period, reducedMotion } from '../utils'
 
-// The diploma came in a white folder. Scrolling opens the cover.
+// The diploma came in a folder. Scrolling opens the cover.
 export default function Education({ t }) {
   const e = t.education
+  const r = t.recommendation
   const folder = useRef(null)
   const dialog = useRef(null)
 
@@ -17,9 +18,8 @@ export default function Education({ t }) {
     let raf = 0
     const update = () => {
       raf = 0
-      const r = el.getBoundingClientRect()
       const vh = window.innerHeight
-      const p = (vh * 0.8 - r.top) / (vh * 0.62)
+      const p = (vh * 0.8 - el.getBoundingClientRect().top) / (vh * 0.6)
       const c = Math.max(0, Math.min(1, p))
       el.style.setProperty('--open', (c * c * (3 - 2 * c)).toFixed(4))
     }
@@ -37,11 +37,20 @@ export default function Education({ t }) {
   }, [])
 
   return (
-    <section id="education" className="block education">
+    <section id="education" className="education">
       <div className="wrap edu-grid">
-        <div>
+        <div className="folder" ref={folder}>
+          <button type="button" className="sheet" onClick={() => dialog.current.showModal()} aria-label={e.open}>
+            <img src="/diploma.jpg" alt={e.diploma} width="1220" height="1734" loading="lazy" />
+          </button>
+          <div className="cover" aria-hidden="true">
+            <span>{e.cover}</span>
+            <i />
+          </div>
+        </div>
+        <div className="edu-text">
           <h2>{e.title}</h2>
-          <ul className="schools">
+          <ul>
             {education.map((s) => {
               const item = e.items[s.id]
               return (
@@ -51,22 +60,18 @@ export default function Education({ t }) {
                     <a href={s.url} target="_blank" rel="noreferrer">
                       {item.org}
                     </a>
+                    , {period(s.start, s.end, t)}. {item.note}
                   </p>
-                  <p className="date">{period(s.start, s.end, t)}</p>
-                  <p className="soft">{item.note}</p>
                 </li>
               )
             })}
           </ul>
-        </div>
-        <div className="folder" ref={folder}>
-          <button type="button" className="sheet" onClick={() => dialog.current.showModal()} aria-label={e.open}>
-            <img src="/diploma.jpg" alt={e.diploma} width="1220" height="1734" loading="lazy" />
-          </button>
-          <div className="cover" aria-hidden="true">
-            <span>{e.cover}</span>
-            <i />
-          </div>
+          <figure className="quote" aria-label={r.label}>
+            <blockquote>{r.quote}</blockquote>
+            <figcaption>
+              {r.name}, {r.role}. <a href={links.recommendation} target="_blank" rel="noreferrer">{r.read}</a>
+            </figcaption>
+          </figure>
         </div>
       </div>
       <dialog ref={dialog} className="viewer" onClick={() => dialog.current.close()} aria-label={e.diploma}>

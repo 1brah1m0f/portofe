@@ -1,14 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { links } from '../data'
-import { reducedMotion } from '../utils'
-
-const loadImage = (src) =>
-  new Promise((done) => {
-    const img = new Image()
-    img.onload = () => done(img)
-    img.onerror = () => done(null)
-    img.src = src
-  })
+import { loadFonts, loadImage, reducedMotion } from '../utils'
 
 export default function Hero({ t }) {
   const h = t.hero
@@ -22,15 +14,10 @@ export default function Hero({ t }) {
   useEffect(() => {
     let gone = false
     let made = null
-    Promise.all([
-      import('../badge/scene'),
-      loadImage('/shikhi.png'),
-      document.fonts.load('800 80px "Archivo Variable"', 'Şə'),
-      document.fonts.load('500 80px "Archivo Variable"', 'aə'),
-    ])
-      .then(([{ createBadge }, photo]) => {
+    Promise.all([import('../badge/hero'), loadImage('/shikhi.png'), loadFonts()])
+      .then(([{ createHero }, photo]) => {
         if (gone) return
-        made = createBadge(canvas.current, { photo, onHover: setCursor, still: reducedMotion() })
+        made = createHero(canvas.current, { photo, onCursor: setCursor, still: reducedMotion() })
         made.setContent(text.current, links.email)
         badge.current = made
         setState('ready')

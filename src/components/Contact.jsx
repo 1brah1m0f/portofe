@@ -14,23 +14,22 @@ export default function Contact({ t }) {
     }
   }
   return (
-    <footer id="contact" className="contact">
-      <div className="wrap">
+    <footer id="contact" className="wrap contact">
+      <div>
         <h2>{c.title}</h2>
         <p>{c.text}</p>
+      </div>
+      <div>
         <a className="mail" href={`mailto:${links.email}`}>
           {links.email}
         </a>
-        <div className="actions">
-          <button type="button" className="btn dark" onClick={copy}>
+        <p className="contact-links">
+          <button type="button" className="text-btn" onClick={copy}>
             <span aria-live="polite">{copied ? c.copied : c.copy}</span>
           </button>
           <a href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
           <a href={links.github} target="_blank" rel="noreferrer">GitHub</a>
           <a href={links.instagram} target="_blank" rel="noreferrer">Instagram</a>
-        </div>
-        <p className="colophon">
-          © {new Date().getFullYear()} {t.hero.name}. {t.footer.built}
         </p>
       </div>
     </footer>

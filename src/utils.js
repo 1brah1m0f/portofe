@@ -19,3 +19,15 @@ export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
 
 // 'secondPrize' (RC Code) is shown with the same numeral as a 2nd place.
 export const placeNumber = (place) => (place === 'secondPrize' ? 2 : place)
+
+export const loadImage = (src) =>
+  new Promise((done) => {
+    const img = new Image()
+    img.onload = () => done(img)
+    img.onerror = () => done(null)
+    img.src = src
+  })
+
+// The badges are printed on canvas, so every width of the font has to be ready first.
+export const loadFonts = () =>
+  Promise.all([800, 650, 500].map((w) => document.fonts.load(`${w} 80px "Archivo Variable"`, 'Şəıa')))

@@ -1,109 +1,101 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { awards } from '../data'
-import { formatDate, pick, placeNumber, reducedMotion } from '../utils'
-
-// Badges on a rail. Scrolling the rail (or the page past it) pushes them, and they swing back.
-function useSwing(rail) {
-  useEffect(() => {
-    const el = rail.current
-    if (!el || reducedMotion()) return
-    let raf = 0
-    let last = 0
-    let x = el.scrollLeft
-    let y = window.scrollY
-    const s = { a: 0, av: 0, b: 0, bv: 0 }
-    const tick = (now) => {
-      const dt = Math.min((now - last) / 1000, 0.032)
-      last = now
-      s.av += (-s.a * 60 - s.av * 3.4) * dt
-      s.a += s.av * dt
-      s.bv += (-s.b * 70 - s.bv * 4) * dt
-      s.b += s.bv * dt
-      el.style.setProperty('--sway', s.a.toFixed(3))
-      el.style.setProperty('--tilt', s.b.toFixed(3))
-      raf = Math.abs(s.a) + Math.abs(s.av) + Math.abs(s.b) + Math.abs(s.bv) > 0.05 ? requestAnimationFrame(tick) : 0
-    }
-    const wake = () => {
-      if (raf) return
-      last = performance.now()
-      raf = requestAnimationFrame(tick)
-    }
-    const clamp = (v, m) => Math.max(-m, Math.min(m, v))
-    const onRail = () => {
-      s.av = clamp(s.av + (el.scrollLeft - x) * 0.8, 48)
-      x = el.scrollLeft
-      wake()
-    }
-    const onPage = () => {
-      const d = window.scrollY - y
-      y = window.scrollY
-      const r = el.getBoundingClientRect()
-      if (r.bottom < 0 || r.top > window.innerHeight) return
-      s.bv = clamp(s.bv + d * 0.7, 70)
-      wake()
-    }
-    el.addEventListener('scroll', onRail, { passive: true })
-    window.addEventListener('scroll', onPage, { passive: true })
-    return () => {
-      cancelAnimationFrame(raf)
-      el.removeEventListener('scroll', onRail)
-      window.removeEventListener('scroll', onPage)
-    }
-  }, [rail])
-}
+import { formatDate, loadFonts, loadImage, pick, placeNumber, reducedMotion } from '../utils'
 
 export default function Awards({ t }) {
   const a = t.awards
-  const rail = useRef(null)
-  useSwing(rail)
-  const move = (d) => rail.current.scrollBy({ left: d * Math.min(rail.current.clientWidth * 0.8, 900), behavior: reducedMotion() ? 'auto' : 'smooth' })
+  const canvas = useRef(null)
+  const rack = useRef(null)
+  const text = useRef(t)
+  const [state, setState] = useState('waiting') // waiting, ready, none (no WebGL: the list below says it all)
+  const [edge, setEdge] = useState('start')
+  text.current = t
+
+  useEffect(() => {
+    let gone = false
+    let made = null
+    const build = async () => {
+      const withPhoto = awards.filter((x) => x.photo)
+      const [{ createRack }, images] = await Promise.all([
+        import('../badge/rack'),
+        Promise.all(withPhoto.map((x) => loadImage(x.photo))),
+        loadFonts(),
+      ])
+      if (gone) return
+      made = createRack(canvas.current, {
+        photos: Object.fromEntries(withPhoto.map((x, i) => [x.id, images[i]])),
+        onCursor: (c) => {
+          if (canvas.current) canvas.current.style.cursor = c
+        },
+        onEdge: (start, end) => setEdge(start ? 'start' : end ? 'end' : ''),
+        still: reducedMotion(),
+      })
+      made.setContent(text.current)
+      rack.current = made
+      setState('ready')
+    }
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return
+        io.disconnect()
+        build().catch(() => !gone && setState('none'))
+      },
+      { rootMargin: '900px' },
+    )
+    io.observe(canvas.current)
+    return () => {
+      gone = true
+      io.disconnect()
+      made?.dispose()
+      rack.current = null
+    }
+  }, [])
+
+  useEffect(() => {
+    rack.current?.setContent(t)
+  }, [t])
 
   return (
-    <section id="awards" className="awards">
+    <section id="awards" className={`awards is-${state}`}>
       <div className="wrap awards-head">
         <h2>{a.title}</h2>
-        <div className="rail-nav">
-          <button type="button" aria-label={a.prev} onClick={() => move(-1)}>
-            <svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
-          </button>
-          <button type="button" aria-label={a.next} onClick={() => move(1)}>
-            <svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
-          </button>
-        </div>
+        {state === 'ready' && (
+          <>
+            <p>{a.hint}</p>
+            <div className="rack-nav">
+              <button type="button" aria-label={a.prev} disabled={edge === 'start'} onClick={() => rack.current.move(-1)}>
+                <svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
+              </button>
+              <button type="button" aria-label={a.next} disabled={edge === 'end'} onClick={() => rack.current.move(1)}>
+                <svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
+              </button>
+            </div>
+          </>
+        )}
       </div>
-      <ul className="rail" ref={rail} tabIndex={0} aria-label={a.title}>
-        {awards.map((aw, i) => {
-          const item = a.items[aw.id]
-          return (
-            <li key={aw.id} className={`pass ${aw.place === 1 ? 'first' : ''}`} style={{ '--k': 0.75 + ((i * 7) % 5) * 0.14 }}>
-              <span className="strap" aria-hidden="true" />
-              <div className="pass-card">
-                <span className="slot" aria-hidden="true" />
-                <p className="place">
-                  <span aria-hidden="true">{placeNumber(aw.place)}</span>
-                  <b>{a.places[aw.place]}</b>
-                </p>
-                <h3>{item.title}</h3>
-                <p className="org">{item.org}</p>
-                {aw.news && (
-                  <p className="news">
-                    {aw.news.map((n) => (
-                      <a key={n.source} href={pick(n.url, t)} target="_blank" rel="noreferrer">
-                        {n.source}
-                      </a>
-                    ))}
-                  </p>
-                )}
-                <time dateTime={aw.date}>{formatDate(aw.date, t)}</time>
-              </div>
-            </li>
-          )
-        })}
-      </ul>
-      <div className="wrap shanghai">
-        <h3>{a.spotlight.title}</h3>
-        <p>{a.spotlight.text}</p>
-      </div>
+      <canvas ref={canvas} className="rack" aria-hidden="true" />
+      <ol className="wrap award-list" aria-label={a.list}>
+        {awards.map((x) => (
+          <li key={x.id}>
+            <span className="num" title={a.places[x.place]}>
+              <span aria-hidden="true">{placeNumber(x.place)}</span>
+              <span className="sr">{a.places[x.place]}</span>
+            </span>
+            <span className="what">
+              {a.items[x.id].title}
+              <small>{a.items[x.id].org}</small>
+            </span>
+            <span className="src">
+              {x.news?.map((n) => (
+                <a key={n.source} href={pick(n.url, t)} target="_blank" rel="noreferrer">
+                  {n.source}
+                </a>
+              ))}
+            </span>
+            <time dateTime={x.date}>{formatDate(x.date, t)}</time>
+          </li>
+        ))}
+      </ol>
     </section>
   )
 }
