@@ -54,6 +54,7 @@ export const content = {
     },
     projects: {
       title: 'Layihələr',
+      hint: 'Bu mənim noutbukumdur. Aşağı sürüşdür, ekranını sənə çevirim.',
       live: 'Sayta bax',
       code: 'Kod',
       video: 'Video',
@@ -133,7 +134,7 @@ export const content = {
       read: 'Məktubun ingiliscə tam mətni',
     },
     press: {
-      title: 'Şəkillər və xəbərlər',
+      title: 'Mətbuatda',
       events: 'İştirak etdiyim tədbirlər haqqında',
     },
     contact: {
@@ -196,6 +197,7 @@ export const content = {
     },
     projects: {
       title: 'Projects',
+      hint: 'This is my laptop. Scroll down and I will turn the screen to you.',
       live: 'Visit site',
       code: 'Code',
       video: 'Video',

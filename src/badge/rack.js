@@ -1,5 +1,5 @@
 import { CylinderGeometry, Mesh } from 'three'
-import { awards as list } from '../data'
+import { awards } from '../data'
 import { createKit, Lanyard, STEP, W } from './lanyard'
 import { createStage, listen } from './stage'
 import { drawAwardBack, drawAwardFront, drawStrap, STRAPS } from './textures'
@@ -7,12 +7,8 @@ import { drawAwardBack, drawAwardFront, drawStrap, STRAPS } from './textures'
 // Ten award badges on one rail. Pulling the rail moves the hooks; the badges follow on their own.
 const GAP = 3.55
 const HEIGHT = 6.7
-// Photo badges hang between the plain ones; the list under the rack is in date order.
-const ORDER = ['netty', 'azcon', 'healthtech', 'farm2tour', 'humancities', 'gencvizyon', 'replit', 'ai4cyber', 'rccode', 'gamejam']
-const rank = (a) => (ORDER.indexOf(a.id) + 1 || 99)
-const awards = [...list].sort((a, b) => rank(a) - rank(b))
 
-export function createRack(canvas, { photos, onCursor, onEdge, still }) {
+export function createRack(canvas, { onCursor, onEdge, still }) {
   let viewW = 10
   let pos = 0
   let vel = 0
@@ -148,7 +144,7 @@ export function createRack(canvas, { photos, onCursor, onEdge, still }) {
 
   return {
     setContent(t) {
-      awards.forEach((a, i) => badges[i].print(drawAwardFront(a, t, photos[a.id]), drawAwardBack(a, t)))
+      awards.forEach((a, i) => badges[i].print(drawAwardFront(a, t), drawAwardBack(a, t)))
       stage.start()
       stage.paint()
     },

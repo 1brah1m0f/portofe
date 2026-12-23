@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { awards } from '../data'
-import { formatDate, loadFonts, loadImage, pick, placeNumber, reducedMotion } from '../utils'
+import { formatDate, loadFonts, pick, placeNumber, reducedMotion } from '../utils'
 
 export default function Awards({ t }) {
   const a = t.awards
@@ -15,15 +15,9 @@ export default function Awards({ t }) {
     let gone = false
     let made = null
     const build = async () => {
-      const withPhoto = awards.filter((x) => x.photo)
-      const [{ createRack }, images] = await Promise.all([
-        import('../badge/rack'),
-        Promise.all(withPhoto.map((x) => loadImage(x.photo))),
-        loadFonts(),
-      ])
+      const [{ createRack }] = await Promise.all([import('../badge/rack'), loadFonts()])
       if (gone) return
       made = createRack(canvas.current, {
-        photos: Object.fromEntries(withPhoto.map((x, i) => [x.id, images[i]])),
         onCursor: (c) => {
           if (canvas.current) canvas.current.style.cursor = c
         },
@@ -35,8 +29,8 @@ export default function Awards({ t }) {
       setState('ready')
     }
     const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return
         io.disconnect()
         build().catch(() => !gone && setState('none'))
       },

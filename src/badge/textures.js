@@ -100,62 +100,210 @@ export function drawBack(t, email) {
   return c
 }
 
-// Paper, numeral, text. Photo badges use the paper colour for the strip under the photo.
+// Paper, numeral, text, second colour of the drawing.
 const LOOK = {
-  netty: [BLUE, '#fff', '#fff'],
-  healthtech: [SKY, '#000', '#04081a'],
-  humancities: [ICE, BLUE, '#04081a'],
-  replit: ['#fff', '#000', '#04081a'],
-  gamejam: [NAVY, SKY, '#fff'],
-  farm2tour: [ICE, BLUE, '#04081a'],
-  rccode: [NAVY, '#fff', '#fff'],
-  azcon: [BLUE, '#fff', '#fff'],
-  gencvizyon: [SKY, NAVY, '#04081a'],
-  ai4cyber: ['#fff', BLUE, '#04081a'],
+  netty: [BLUE, '#fff', '#fff', SKY],
+  healthtech: [SKY, '#04081a', '#04081a', '#fff'],
+  humancities: [ICE, BLUE, '#04081a', SKY],
+  replit: ['#04081a', '#fff', '#fff', '#3f68ff'],
+  gamejam: [NAVY, SKY, '#fff', '#fff'],
+  farm2tour: [ICE, NAVY, '#04081a', BLUE],
+  rccode: [BLUE, '#fff', '#fff', SKY],
+  azcon: ['#fff', '#04081a', '#04081a', BLUE],
+  gencvizyon: [SKY, NAVY, '#04081a', '#fff'],
+  ai4cyber: [NAVY, '#fff', '#fff', '#3f68ff'],
 }
 
-// Where to centre the crop of each photo (0 to 1).
-const FOCUS = { farm2tour: [0.48, 0.42], azcon: [0.5, 0.62], gencvizyon: [0.5, 0.62], ai4cyber: [0.45, 0.35], gamejam: [0.55, 0.5] }
+const disc = (c, x, y, r) => {
+  c.beginPath()
+  c.arc(x, y, r, 0, Math.PI * 2)
+}
+const path = (c, pts, close) => {
+  c.beginPath()
+  pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)))
+  if (close) c.closePath()
+}
 
-export function drawAwardFront(a, t, photo) {
+// One drawing per competition, about 1024 wide, between y 170 (below the slot) and 900.
+const DRAW = {
+  // The internet, as a globe.
+  netty(c, ink, two) {
+    c.lineWidth = 20
+    disc(c, 512, 545, 330)
+    c.fillStyle = two
+    c.fill()
+    c.save()
+    c.clip()
+    c.strokeStyle = BLUE
+    ;[-190, 0, 190].forEach((d) => {
+      c.beginPath()
+      c.ellipse(512, 545 + d * 1.25, 380, 70, 0, 0, Math.PI * 2)
+      c.stroke()
+    })
+    ;[110, 250].forEach((r) => {
+      c.beginPath()
+      c.ellipse(512, 545, r, 330, 0, 0, Math.PI * 2)
+      c.stroke()
+    })
+    c.restore()
+    path(c, [[600, 560], [890, 690], [765, 735], [835, 860], [770, 895], [700, 770], [620, 860]], true)
+    c.fillStyle = ink
+    c.strokeStyle = BLUE
+    c.lineWidth = 22
+    c.stroke()
+    c.fill()
+  },
+  // A heartbeat across the whole badge.
+  healthtech(c, ink, two) {
+    c.fillStyle = two
+    c.fillRect(400, 270, 224, 560)
+    c.fillRect(232, 438, 560, 224)
+    path(c, [[-40, 550], [230, 550], [310, 430], [400, 720], [510, 290], [610, 660], [680, 550], [1064, 550]])
+    c.strokeStyle = ink
+    c.lineWidth = 40
+    c.stroke()
+  },
+  // A street of houses with a person as tall as them.
+  humancities(c, ink, two) {
+    ;[[40, 520, 180], [240, 340, 170], [650, 430, 160], [830, 270, 160]].forEach(([x, y, w], i) => {
+      c.fillStyle = i % 2 ? ink : two
+      c.fillRect(x, y, w, 900 - y)
+      c.fillStyle = ICE
+      for (let a = y + 50; a < 830; a += 95) for (let b = 0; b < 2; b++) c.fillRect(x + w * (0.2 + b * 0.36), a, w * 0.22, 46)
+    })
+    c.fillStyle = '#04081a'
+    disc(c, 530, 330, 76)
+    c.fill()
+    c.beginPath()
+    c.roundRect(440, 430, 180, 470, [90, 90, 0, 0])
+    c.fill()
+  },
+  // A prompt waiting for input.
+  replit(c, ink, two) {
+    path(c, [[180, 300], [470, 560], [180, 820]])
+    c.strokeStyle = two
+    c.lineWidth = 120
+    c.lineJoin = 'miter'
+    c.stroke()
+    c.fillStyle = ink
+    c.fillRect(530, 750, 330, 120)
+  },
+  gamejam(c, ink, two) {
+    c.fillStyle = ink
+    c.beginPath()
+    c.roundRect(110, 340, 804, 450, 210)
+    c.fill()
+    c.fillStyle = NAVY
+    c.fillRect(268, 465, 76, 212)
+    c.fillRect(200, 533, 212, 76)
+    disc(c, 690, 620, 52)
+    c.fill()
+    c.fillStyle = two
+    disc(c, 800, 520, 52)
+    c.fill()
+  },
+  // Furrows running to the horizon.
+  farm2tour(c, ink, two) {
+    c.fillStyle = two
+    disc(c, 690, 470, 170)
+    c.fill()
+    c.fillStyle = ink
+    c.fillRect(0, 500, 1024, 400)
+    c.strokeStyle = ICE
+    c.lineWidth = 26
+    for (let i = -6; i <= 6; i++) {
+      path(c, [[512 + i * 34, 500], [512 + i * 230, 910]])
+      c.stroke()
+    }
+  },
+  rccode(c, ink, two) {
+    c.textAlign = 'center'
+    setType(c, 700, 700, 'normal')
+    c.fillStyle = two
+    c.fillText('{', 250, 770)
+    c.fillText('}', 774, 770)
+    c.fillStyle = ink
+    c.fillText(';', 512, 730)
+    c.textAlign = 'left'
+  },
+  // Three lines of a transport map.
+  azcon(c, ink, two) {
+    c.lineWidth = 58
+    c.lineJoin = 'round'
+    ;[
+      [SKY, [[-40, 740], [300, 740], [560, 480], [560, 250], [1064, 250]]],
+      [ink, [[-40, 400], [260, 400], [700, 840], [1064, 840]]],
+      [two, [[160, 940], [160, 610], [420, 350], [800, 350], [800, 940]]],
+    ].forEach(([col, pts]) => {
+      path(c, pts)
+      c.strokeStyle = col
+      c.stroke()
+    })
+    c.lineWidth = 22
+    ;[[430, 610], [600, 740], [280, 490], [800, 600]].forEach(([x, y]) => {
+      disc(c, x, y, 50)
+      c.fillStyle = '#fff'
+      c.fill()
+      c.strokeStyle = '#04081a'
+      c.stroke()
+    })
+  },
+  // Vision.
+  gencvizyon(c, ink, two) {
+    c.beginPath()
+    c.moveTo(60, 560)
+    c.quadraticCurveTo(512, 60, 964, 560)
+    c.quadraticCurveTo(512, 1060, 60, 560)
+    c.fillStyle = two
+    c.fill()
+    ;[[ink, 215], [SKY, 140], [ink, 78]].forEach(([col, r]) => {
+      disc(c, 512, 560, r)
+      c.fillStyle = col
+      c.fill()
+    })
+    c.fillStyle = '#fff'
+    disc(c, 590, 480, 34)
+    c.fill()
+  },
+  ai4cyber(c, ink, two) {
+    c.beginPath()
+    c.moveTo(512, 230)
+    c.quadraticCurveTo(680, 330, 840, 330)
+    c.quadraticCurveTo(850, 740, 512, 900)
+    c.quadraticCurveTo(174, 740, 184, 330)
+    c.quadraticCurveTo(344, 330, 512, 230)
+    c.fillStyle = two
+    c.fill()
+    c.fillStyle = ink
+    disc(c, 512, 510, 92)
+    c.fill()
+    path(c, [[470, 540], [554, 540], [590, 740], [434, 740]], true)
+    c.fill()
+  },
+}
+
+export function drawAwardFront(a, t) {
   const [c, ctx] = canvas(FACE_W, FACE_H, 0.5)
-  const [paper, ink, text] = LOOK[a.id] ?? [ICE, BLUE, '#04081a']
+  const [paper, ink, text, two] = LOOK[a.id] ?? [ICE, BLUE, '#04081a', SKY]
   const item = t.awards.items[a.id]
   ctx.fillStyle = paper
   ctx.fillRect(0, 0, FACE_W, FACE_H)
+  ctx.save()
+  DRAW[a.id]?.(ctx, ink, two)
+  ctx.restore()
 
-  if (photo) {
-    const h = 900
-    const [fx, fy] = FOCUS[a.id] ?? [0.5, 0.5]
-    const s = Math.max(FACE_W / photo.width, h / photo.height)
-    const sw = FACE_W / s
-    const sh = h / s
-    const sx = Math.max(0, Math.min(photo.width - sw, photo.width * fx - sw / 2))
-    const sy = Math.max(0, Math.min(photo.height - sh, photo.height * fy - sh / 2))
-    ctx.drawImage(photo, sx, sy, sw, sh, 0, 0, FACE_W, h)
-    ctx.fillStyle = ink
-    setType(ctx, 460)
-    ctx.fillText(String(placeNumber(a.place)), 64, 1290)
-    ctx.fillStyle = text
-    setType(ctx, 66, 650, 'semi-condensed')
-    const lines = wrap(ctx, plain(item.short ?? item.title), 640)
-    lines.forEach((l, i) => ctx.fillText(l, 312, 1012 + i * 72))
-    setType(ctx, 46, 500, 'normal')
-    ctx.fillText(formatDate(a.date, t), 312, 1012 + lines.length * 72 + 6)
-    ctx.fillText(t.awards.places[a.place], 72, 1386)
-  } else {
-    ctx.fillStyle = ink
-    setType(ctx, 1080)
-    ctx.fillText(String(placeNumber(a.place)), 40, 1010)
-    ctx.fillStyle = text
-    setType(ctx, 84, 650, 'semi-condensed')
-    const lines = wrap(ctx, plain(item.short ?? item.title), 880)
-    lines.forEach((l, i) => ctx.fillText(l, 72, 1160 + i * 90))
-    setType(ctx, 50, 500, 'normal')
-    ctx.fillText(formatDate(a.date, t), 72, 1386)
-    const p = t.awards.places[a.place]
-    ctx.fillText(p, 952 - ctx.measureText(p).width, 1386)
-  }
+  ctx.fillStyle = paper
+  ctx.fillRect(0, 900, FACE_W, 556)
+  ctx.fillStyle = ink
+  setType(ctx, 460)
+  ctx.fillText(String(placeNumber(a.place)), 64, 1290)
+  ctx.fillStyle = text
+  setType(ctx, 66, 650, 'semi-condensed')
+  const lines = wrap(ctx, plain(item.short ?? item.title), 640)
+  lines.forEach((l, i) => ctx.fillText(l, 312, 1012 + i * 72))
+  setType(ctx, 46, 500, 'normal')
+  ctx.fillText(formatDate(a.date, t), 312, 1012 + lines.length * 72 + 6)
+  ctx.fillText(t.awards.places[a.place], 72, 1386)
   return c
 }
 
@@ -197,5 +345,72 @@ export function drawStrap(cloth, border, ink) {
   ctx.textBaseline = 'middle'
   setType(ctx, 80, 800, 'semi-condensed')
   ctx.fillText('1brah1m0f', 0, 6)
+  return c
+}
+
+// The laptop's deck: an Azerbaijani keyboard and the trackpad. 9.5 x 6.4 units.
+const KEYS = [
+  [['esc', 1.5], ...Array.from({ length: 12 }, (_, i) => [`F${i + 1}`, 1]), ['', 1]],
+  [...'`1234567890-='].map((k) => [k, 1]).concat([['⌫', 1.5]]),
+  [['tab', 1.5], ...[...'QÜERTYUİOPÖĞ'].map((k) => [k, 1]), ['\\', 1]],
+  [['caps', 1.75], ...[...'ASDFGHJKLIƏ'].map((k) => [k, 1]), ['enter', 1.75]],
+  [['shift', 2.25], ...[...'ZXCVBNMÇŞ.'].map((k) => [k, 1]), ['shift', 2.25]],
+  [['fn', 1], ['ctrl', 1], ['alt', 1], ['cmd', 1.25], ['', 5], ['cmd', 1.25], ['alt', 1], ['◀', 1], ['▲▼', 1], ['▶', 1]],
+]
+
+export function drawKeyboard() {
+  const [c, ctx] = canvas(1520, 1024)
+  ctx.fillStyle = '#070a18'
+  ctx.beginPath()
+  ctx.roundRect(60, 40, 1400, 560, 26)
+  ctx.fill()
+  const unit = 1372 / 14.5
+  let y = 54
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  KEYS.forEach((row, r) => {
+    const h = r ? 96 : 56
+    let x = 74
+    row.forEach(([k, w]) => {
+      ctx.fillStyle = '#1a2142'
+      ctx.beginPath()
+      ctx.roundRect(x + 4, y + 4, w * unit - 8, h - 8, 10)
+      ctx.fill()
+      ctx.fillStyle = '#d5defb'
+      setType(ctx, k.length > 1 ? 19 : 32, 500, 'normal')
+      ctx.fillText(k, x + (w * unit) / 2, y + h / 2 + 1)
+      x += w * unit
+    })
+    y += h
+  })
+  ctx.strokeStyle = 'rgba(5, 8, 26, 0.55)'
+  ctx.lineWidth = 4
+  ctx.beginPath()
+  ctx.roundRect(485, 640, 550, 350, 22)
+  ctx.stroke()
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.05)'
+  ctx.fill()
+  return c
+}
+
+export function drawShadow() {
+  const [c, ctx] = canvas(256, 256)
+  const g = ctx.createRadialGradient(128, 128, 20, 128, 128, 126)
+  g.addColorStop(0, 'rgba(4, 8, 26, 0.62)')
+  g.addColorStop(0.45, 'rgba(4, 8, 26, 0.34)')
+  g.addColorStop(1, 'rgba(4, 8, 26, 0)')
+  ctx.fillStyle = g
+  ctx.fillRect(0, 0, 256, 256)
+  return c
+}
+
+export function drawSpill() {
+  const [c, ctx] = canvas(128, 128)
+  const g = ctx.createRadialGradient(64, -30, 10, 64, -30, 150)
+  g.addColorStop(0, '#fff')
+  g.addColorStop(0.55, '#555')
+  g.addColorStop(1, '#000')
+  ctx.fillStyle = g
+  ctx.fillRect(0, 0, 128, 128)
   return c
 }

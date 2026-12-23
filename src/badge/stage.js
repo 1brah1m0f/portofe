@@ -73,8 +73,9 @@ export function createStage(canvas, { update, draw, moving, resize }) {
   }
 
   const ro = new ResizeObserver(fit)
-  const io = new IntersectionObserver(([en]) => {
-    visible = en.isIntersecting
+  // Several changes can arrive in one call; only the last one is still true.
+  const io = new IntersectionObserver((entries) => {
+    visible = entries.at(-1).isIntersecting
     if (visible) wake()
   })
 

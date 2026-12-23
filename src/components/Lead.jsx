@@ -17,7 +17,7 @@ export default function Lead({ t }) {
   const float = useRef(null)
 
   useEffect(() => {
-    const io = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: '400px' })
+    const io = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && setNear(true), { rootMargin: '400px' })
     io.observe(box.current)
     return () => io.disconnect()
   }, [])

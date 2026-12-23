@@ -17,14 +17,15 @@ export const experience = [
   { id: 'neurotime', start: '2026-02', end: '2026-05', url: 'https://www.neurotime.ai' },
 ]
 
-// paper / ink: colours of the project's own panel.
+// page: the whole page, shown on the laptop's screen (1152 px wide). image: one screen of it, for browsers without WebGL.
+// glow: the light the screen throws on the keyboard.
 export const projects = [
   {
     id: 'seasentry',
+    page: '/projects/seasentry-page.webp',
     image: '/projects/seasentry.webp',
     size: [1394, 864],
-    paper: '#02204b',
-    ink: '#f2f6ff',
+    glow: '#3f7bff',
     start: '2026-07',
     end: null,
     live: 'https://seasentry.space',
@@ -33,10 +34,10 @@ export const projects = [
   },
   {
     id: 'openly',
+    page: '/projects/openly-page.webp',
     image: '/projects/openly.webp',
     size: [1382, 864],
-    paper: '#c9d8ff',
-    ink: '#04081a',
+    glow: '#ffffff',
     start: '2026-09',
     end: '2026-11',
     live: 'https://www.openlyapply.com',
@@ -45,10 +46,10 @@ export const projects = [
   },
   {
     id: 'kiberedu',
+    page: '/projects/kiberedu-page.webp',
     image: '/projects/kiberedu.webp',
     size: [1384, 748],
-    paper: '#160b6e',
-    ink: '#f4f2ff',
+    glow: '#5a2bff',
     start: '2026-08',
     end: '2026-10',
     live: 'https://kiber-edu-az-one.vercel.app/',
@@ -57,10 +58,10 @@ export const projects = [
   },
   {
     id: 'asc',
+    page: '/projects/asc-page.webp',
     image: '/projects/asc.webp',
     size: [1378, 640],
-    paper: '#eaeaea',
-    ink: '#0c0c0c',
+    glow: '#ffffff',
     start: '2026',
     live: 'https://azerbaijan-startup-community.vercel.app',
     code: 'https://github.com/1brah1m0f/Azerbaijan-Startup-Community',
@@ -70,7 +71,6 @@ export const projects = [
 // place: numeric podium position or 'secondPrize' for the RC Code award
 // Optional news/posts shown under an award:
 //   news: [{ source: 'LinkedIn', url: 'https://...' }, { source: 'Instagram', url: '...' }]
-// photo: printed on the badge of that award on the rack
 export const awards = [
   {
     id: 'netty',
@@ -87,7 +87,6 @@ export const awards = [
   {
     id: 'gamejam',
     place: 3,
-    photo: '/press/gamejam-team.jpg',
     date: '2026-05',
     news: [
       { source: 'Holberton School (Instagram)', url: 'https://www.instagram.com/p/DY86hW7DSwL/' },
@@ -97,7 +96,6 @@ export const awards = [
   {
     id: 'farm2tour',
     place: 2,
-    photo: '/press/farm2tour.webp',
     date: '2026-05',
     news: [{ source: 'Odlar Yurdu University', url: { en: 'https://oyu.edu.az/en/news/oyu-telebesi-farm2tour-hakatonunda-ugur-qazanib', az: 'https://oyu.edu.az/az/news/oyu-telebesi-farm2tour-hakatonunda-ugur-qazanib' } }],
   },
@@ -105,14 +103,12 @@ export const awards = [
   {
     id: 'azcon',
     place: 3,
-    photo: '/press/azcon.jpg',
     date: '2026-04',
     news: [{ source: 'Odlar Yurdu University', url: { en: 'https://oyu.edu.az/en/news/odlar-yurdu-universitetinin-telebesi-beynelxalq-hakathonda-ugur-qazanib', az: 'https://oyu.edu.az/az/news/odlar-yurdu-universitetinin-telebesi-beynelxalq-hakathonda-ugur-qazanib' } }],
   },
   {
     id: 'gencvizyon',
     place: 3,
-    photo: '/press/gencvizyon.jpg',
     date: '2026-02',
     news: [
       { source: 'Odlar Yurdu University', url: { en: 'https://oyu.edu.az/en/news/oyu-gencvizyon-ideathonunda-3-cu-yer-qazandi', az: 'https://oyu.edu.az/az/news/oyu-gencvizyon-ideathonunda-3-cu-yer-qazandi' } },
@@ -123,7 +119,6 @@ export const awards = [
   {
     id: 'ai4cyber',
     place: 3,
-    photo: '/press/ai4cyber.jpg',
     date: '2026-01',
     news: [{ source: 'Odlar Yurdu University', url: { en: 'https://oyu.edu.az/en/news/odlar-yurdu-universitetinin-telebesi-ai4cyber-hakatonunda-ugur-qazanib', az: 'https://oyu.edu.az/az/news/odlar-yurdu-universitetinin-telebesi-ai4cyber-hakatonunda-ugur-qazanib' } }],
   },
@@ -137,8 +132,6 @@ export const press = [
     kind: 'mention',
     source: 'Odlar Yurdu University',
     date: '2026-06-30',
-    image: '/press/aws.webp',
-    size: [1600, 1200],
     title: { en: 'OYU AWS Student Builder Group has officially started its activities', az: 'OYU AWS Student Builder Group rəsmi fəaliyyətə başlayıb' },
     url: {
       en: 'https://oyu.edu.az/en/news/oyu-aws-student-builder-group-resmi-fealiyyete-baslayib',
@@ -150,8 +143,6 @@ export const press = [
     kind: 'mention',
     source: 'Holberton School Azerbaijan · Instagram',
     date: '2026-05-29',
-    image: '/press/gamejam-team.jpg',
-    size: [640, 248],
     title: { en: 'Another success from our Holbie — 3rd place', az: 'Holbie-mizdən növbəti uğur — 3-cü yer' },
     url: 'https://www.instagram.com/p/DY86hW7DSwL/',
   },
@@ -160,8 +151,6 @@ export const press = [
     kind: 'mention',
     source: 'Odlar Yurdu University',
     date: '2026-05-12',
-    image: '/press/farm2tour.webp',
-    size: [1600, 1200],
     title: { en: 'OYU student achieves success at Farm2Tour Hackathon', az: 'OYU tələbəsi Farm2Tour Hakatonunda uğur qazanıb' },
     url: {
       en: 'https://oyu.edu.az/en/news/oyu-telebesi-farm2tour-hakatonunda-ugur-qazanib',
@@ -173,8 +162,6 @@ export const press = [
     kind: 'mention',
     source: 'Odlar Yurdu University',
     date: '2026-04-30',
-    image: '/press/azcon.jpg',
-    size: [800, 600],
     title: {
       en: 'Odlar Yurdu University student wins international hackathon',
       az: 'Odlar Yurdu Universitetinin tələbəsi beynəlxalq hakathonda uğur qazanıb',
@@ -189,8 +176,6 @@ export const press = [
     kind: 'mention',
     source: 'Odlar Yurdu University',
     date: '2026-02-10',
-    image: '/press/gencvizyon.jpg',
-    size: [800, 524],
     title: { en: 'OYU won 3rd place in the “GəncVİZYON” Ideathon', az: 'OYU “GəncVİZYON” Ideathonunda 3-cü yer qazandı' },
     url: {
       en: 'https://oyu.edu.az/en/news/oyu-gencvizyon-ideathonunda-3-cu-yer-qazandi',
@@ -202,8 +187,6 @@ export const press = [
     kind: 'mention',
     source: 'Odlar Yurdu University',
     date: '2026-02-03',
-    image: '/press/ai4cyber.jpg',
-    size: [627, 470],
     title: {
       en: 'Odlar Yurdu University student achieves success at the “Ai4Cyber” hackathon',
       az: 'Odlar Yurdu Universitetinin tələbəsi “Ai4Cyber” hakatonunda uğur qazanıb',

@@ -88,23 +88,21 @@ h3 { font-size: 1.0625rem; line-height: 1.4; font-weight: 620; }
 .lead-photo.is-shanghai, .lead-photo.is-diploma { max-width: 17rem; }
 .lead-photo figcaption { margin-top: 0.6rem; font-size: 0.95rem; color: var(--soft); }
 
-/* Projects: one panel each, in the project's own colours */
-.panel { position: relative; overflow: hidden; background: var(--paper); color: var(--ink); min-height: min(calc(100svh - 4rem), 50rem); display: flex; align-items: flex-end; padding: 3.5rem max(1.25rem, calc((100vw - 80rem) / 2)); }
-.panel-text { width: 23.5rem; display: grid; gap: 1rem; position: relative; z-index: 1; }
-.panel h2 { font-size: 2.5rem; line-height: 1.02; letter-spacing: -0.025em; }
-.panel-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; font-weight: 620; }
-.panel-meta { font-size: 0.92rem; opacity: 0.75; }
-.panel ::selection { background: var(--ink); color: var(--paper); }
-.panel :focus-visible { outline-color: var(--ink); }
-.panel-shot { position: absolute; display: block; }
-.panel-shot img { width: 100%; }
-.panel-seasentry .panel-shot { left: calc(max(1.25rem, (100vw - 80rem) / 2) + 27.5rem); top: 4.5rem; width: max(54rem, 68vw); }
-.panel-openly { justify-content: flex-end; align-items: flex-start; }
-.panel-openly .panel-shot { right: calc(max(1.25rem, (100vw - 80rem) / 2) + 27.5rem); bottom: 0; width: max(56rem, 72vw); }
-.panel-kiberedu .panel-shot { left: calc(max(1.25rem, (100vw - 80rem) / 2) + 27.5rem); bottom: 0; width: max(56rem, 66vw); }
-.panel-asc { min-height: 34rem; }
-.panel-asc .panel-shot { left: calc(max(1.25rem, (100vw - 80rem) / 2) + 27.5rem); top: 0; width: max(52rem, 64vw); }
-.more { padding-block: 2rem 0; }
+/* Projects: the laptop stays, the text passes by it */
+.projects { display: grid; grid-template-columns: 26rem minmax(0, 1fr); padding-left: max(1.25rem, calc((100vw - 80rem) / 2)); }
+.desk { grid-area: 1 / 2; position: sticky; top: 4rem; height: calc(100svh - 4rem); }
+.desk canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; user-select: none; }
+.proj-list { grid-area: 1 / 1; position: relative; z-index: 1; }
+.proj { min-height: calc(100svh - 4rem); display: grid; align-content: center; gap: 1rem; }
+.proj-intro h2 { font-size: 2.5rem; line-height: 1.02; letter-spacing: -0.025em; }
+.proj-intro p { max-width: 20rem; font-size: 1.15rem; }
+.proj h3 { font-size: 2.5rem; line-height: 1.02; letter-spacing: -0.025em; }
+.proj-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; font-weight: 620; color: var(--link); }
+.proj-meta { font-size: 0.92rem; color: var(--soft); }
+.more { grid-column: 1 / -1; padding-block: 2rem 0; }
+.projects.is-none { display: block; width: min(100% - 2.5rem, 46rem); margin-inline: auto; padding: 0; }
+.is-none .desk { display: none; }
+.is-none .proj { min-height: 0; padding-block: 2.5rem; }
 
 /* Awards: the rack, then the same thing as a plain list */
 .awards { padding-top: clamp(5rem, 11vw, 9rem); }
@@ -155,16 +153,10 @@ h3 { font-size: 1.0625rem; line-height: 1.4; font-weight: 620; }
 .tools-line { max-width: 44rem; margin-left: 15rem; }
 .tools-line + .tools-line { margin-top: 0.7rem; }
 
-/* Photos and press */
+/* Press */
 .press { padding-top: clamp(6rem, 12vw, 10rem); }
-.strip { display: flex; gap: 1.2rem; overflow-x: auto; margin-top: 1.6rem; padding: 0 max(1.25rem, calc((100vw - 80rem) / 2)) 1.2rem; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
-.strip li { flex: none; }
-.strip img { height: clamp(14rem, 40vh, 23rem); width: auto; max-width: none; }
-.strip a { text-decoration: none; }
-.strip a span { display: block; margin-top: 0.7rem; font-weight: 620; line-height: 1.35; width: 0; min-width: 100%; text-wrap: pretty; }
-.strip a:hover span { text-decoration: underline; text-decoration-thickness: 1px; }
-.events { margin-top: 3rem; }
-.events ul { margin-top: 0.8rem; display: grid; gap: 0.55rem; }
+.press h3 { margin-top: 2.6rem; }
+.press ul { margin-top: 1rem; display: grid; gap: 0.7rem; max-width: 56rem; }
 
 /* Contact */
 .contact { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 2rem 4rem; padding-block: clamp(6rem, 14vw, 12rem) 3rem; }
@@ -188,18 +180,14 @@ h3 { font-size: 1.0625rem; line-height: 1.4; font-weight: 620; }
   .hero h1, :lang(az) .hero h1 { font-size: clamp(5rem, 26.5vw, 13rem); }
   .hero-intro { margin-top: 1.4rem; font-size: 1.08rem; }
 
-  .panel, .panel-openly, .panel-asc { display: block; min-height: 0; padding: 0 1.25rem 2.5rem; }
-  .panel .panel-shot { position: relative; inset: auto; height: auto; margin-bottom: 1.8rem; overflow: hidden; }
-  .panel { display: flex; flex-direction: column-reverse; align-items: stretch; }
-  .panel-openly, .panel-asc { display: flex; }
-  .panel-text { width: auto; max-width: 34rem; }
-  .panel h2 { font-size: 2.1rem; }
-  .panel .panel-shot { width: 46rem; aspect-ratio: 46 / 25; margin-left: 0; margin-top: 2rem; }
-  .panel-seasentry .panel-shot { margin-left: -13rem; margin-top: 0; }
-  .panel-openly .panel-shot { margin-left: -9.5rem; width: 50rem; }
-  .panel-kiberedu .panel-shot { margin-left: -1.25rem; margin-top: 0; }
-  .panel-asc .panel-shot { margin-left: -5rem; margin-top: 0; }
+  .projects { display: block; padding-left: 0; }
+  .desk { height: 38svh; z-index: 2; background: var(--bg); }
+  .proj-list { width: min(100% - 2.5rem, 36rem); margin-inline: auto; }
+  .proj { min-height: 58svh; align-content: start; padding-block: 1.6rem 4rem; }
+  .proj h3, .proj-intro h2 { font-size: 2.1rem; }
+  .more { width: min(100% - 2.5rem, 36rem); margin-inline: auto; }
 
+  .press small { display: block; }
   .award-list li { grid-template-columns: 1.8rem 1fr auto; gap: 0 1rem; }
   .src { grid-column: 2 / -1; grid-row: 2; justify-content: flex-start; }
   .src:empty { display: none; }
